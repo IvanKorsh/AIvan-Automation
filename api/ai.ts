@@ -1,14 +1,4 @@
-import type { IncomingMessage, ServerResponse } from 'node:http';
-
-interface ApiRequest extends IncomingMessage {
-  body?: unknown;
-  headers: IncomingMessage['headers'];
-}
-
-interface ApiResponse extends ServerResponse {
-  status?: (code: number) => ApiResponse;
-  json?: (data: unknown) => void;
-}
+import type { VercelRequest, VercelResponse } from '@vercel/node';
 
 interface HistoryTurn {
   role: 'user' | 'model';
@@ -55,10 +45,13 @@ function checkRateLimit(ip: string): { allowed: boolean; retryAfterSec: number }
   return { allowed: true, retryAfterSec: 0 };
 }
 
-function getClientIp(req: ApiRequest): string {
+function getClientIp(req: VercelRequest): string {
   const forwarded = req.headers['x-forwarded-for'];
   if (typeof forwarded === 'string' && forwarded.trim()) {
     return forwarded.split(',')[0].trim();
+  }
+  if (Array.isArray(forwarded) && forwarded[0]) {
+    return forwarded[0].trim();
   }
   const realIp = req.headers['x-real-ip'];
   if (typeof realIp === 'string' && realIp.trim()) {
@@ -68,12 +61,11 @@ function getClientIp(req: ApiRequest): string {
 }
 
 function sendJson(
-  res: ApiResponse,
+  res: VercelResponse,
   statusCode: number,
   payload: unknown,
   extraHeaders?: Record<string, string>,
 ): void {
-  res.statusCode = statusCode;
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
   res.setHeader('Cache-Control', 'no-store');
   if (extraHeaders) {
@@ -81,10 +73,10 @@ function sendJson(
       res.setHeader(k, v);
     }
   }
-  res.end(JSON.stringify(payload));
+  res.status(statusCode).json(payload);
 }
 
-async function readJsonBody(req: ApiRequest): Promise<AiRequestBody> {
+async function readJsonBody(req: VercelRequest): Promise<AiRequestBody> {
   if (req.body && typeof req.body === 'object') {
     return req.body as AiRequestBody;
   }
@@ -164,7 +156,7 @@ Give a complete, crisp, well-structured response in 3–4 short bullet points (~
 • **Next Step**: Invite them to click "Book This Automation" below for a free 2-minute video workflow audit or message us on Telegram (${telegramUrl}).`;
 }
 
-export default async function handler(req: ApiRequest, res: ApiResponse): Promise<void> {
+export default async function handler(req: VercelRequest, res: VercelResponse): Promise<void> {
   if (req.method === 'OPTIONS') {
     res.statusCode = 204;
     res.end();
