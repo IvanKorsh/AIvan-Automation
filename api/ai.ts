@@ -126,10 +126,16 @@ function invalidateCachedHealthyModel(): void {
   cachedHealthyModel = null;
 }
 
+interface ProbeResult {
+  ok: boolean;
+  status: number;
+  message: string;
+}
+
 async function probeModelHealth(
   modelName: string,
   apiKey: string,
-): Promise<{ ok: true } | { ok: false; status: number; message: string }> {
+): Promise<ProbeResult> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), PREFLIGHT_TIMEOUT_MS);
 
@@ -148,7 +154,7 @@ async function probeModelHealth(
     );
 
     if (response.status === 200) {
-      return { ok: true };
+      return { ok: true, status: 200, message: 'OK' };
     }
 
     return {
@@ -180,15 +186,16 @@ async function resolveOrderedModels(
   for (let i = 0; i < MODEL_PRIORITY_LIST.length; i += 1) {
     const candidate = MODEL_PRIORITY_LIST[i];
     const probe = await probeModelHealth(candidate, apiKey);
-    if (probe.ok) {
-      setCachedHealthyModel(candidate);
-      return [candidate, ...MODEL_PRIORITY_LIST.slice(i + 1)];
+    if (!probe.ok) {
+      failures.push({
+        model: candidate,
+        status: probe.status,
+        message: probe.message,
+      });
+      continue;
     }
-    failures.push({
-      model: candidate,
-      status: probe.status,
-      message: probe.message,
-    });
+    setCachedHealthyModel(candidate);
+    return [candidate, ...MODEL_PRIORITY_LIST.slice(i + 1)];
   }
 
   return [];
