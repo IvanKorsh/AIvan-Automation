@@ -14,7 +14,21 @@ interface AiRequestBody {
 const MAX_PROMPT_LENGTH = 2000;
 const RATE_LIMIT_MAX = 15;
 const RATE_LIMIT_WINDOW_MS = 60_000;
+const PREFLIGHT_TIMEOUT_MS = 2_500;
+const GENERATION_TIMEOUT_MS = 8_000;
+const HEALTHY_MODEL_CACHE_TTL_MS = 180_000; // 3 minutes
 const FALLBACK_HTTP_STATUSES = new Set([404, 408, 429, 500, 502, 503, 504]);
+
+const MODEL_PRIORITY_LIST = [
+  'gemini-3.5-flash',
+  'gemini-3.8-flash',
+  'gemini-3.6-flash',
+  'gemini-3.5-flash-lite',
+  'gemini-4-hydrogen',
+] as const;
+
+// In-memory cache of last verified healthy model (warm serverless instance)
+let cachedHealthyModel: { model: string; expiresAt: number } | null = null;
 
 // In-memory sliding-window rate limiter per IP (warm serverless instance protection)
 const ipHits = new Map<string, number[]>();
@@ -92,19 +106,92 @@ async function readJsonBody(req: VercelRequest): Promise<AiRequestBody> {
   return JSON.parse(raw) as AiRequestBody;
 }
 
-function getModelFallbackChain(): string[] {
-  const configured = process.env.GEMINI_MODEL?.trim();
-  const activeDefaults = [
-    'gemini-3.8-flash',
-    'gemini-3.6-flash',
-    'gemini-3.5-flash-lite',
-    'gemini-4-hydrogen',
-  ];
-  return Array.from(
-    new Set(
-      [configured, ...activeDefaults].filter((m): m is string => Boolean(m)),
-    ),
-  );
+function getCachedHealthyModel(): string | null {
+  if (!cachedHealthyModel) return null;
+  if (Date.now() >= cachedHealthyModel.expiresAt) {
+    cachedHealthyModel = null;
+    return null;
+  }
+  return cachedHealthyModel.model;
+}
+
+function setCachedHealthyModel(model: string): void {
+  cachedHealthyModel = {
+    model,
+    expiresAt: Date.now() + HEALTHY_MODEL_CACHE_TTL_MS,
+  };
+}
+
+function invalidateCachedHealthyModel(): void {
+  cachedHealthyModel = null;
+}
+
+async function probeModelHealth(
+  modelName: string,
+  apiKey: string,
+): Promise<{ ok: true } | { ok: false; status: number; message: string }> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), PREFLIGHT_TIMEOUT_MS);
+
+  try {
+    const response = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:generateContent?key=${encodeURIComponent(apiKey)}`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        signal: controller.signal,
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: 'ok' }] }],
+          generationConfig: { maxOutputTokens: 1 },
+        }),
+      },
+    );
+
+    if (response.status === 200) {
+      return { ok: true };
+    }
+
+    return {
+      ok: false,
+      status: response.status,
+      message: `Preflight HTTP ${response.status}`,
+    };
+  } catch (err) {
+    const aborted = err instanceof DOMException && err.name === 'AbortError';
+    return {
+      ok: false,
+      status: aborted ? 504 : 503,
+      message: aborted ? 'Preflight timed out (2.5s)' : 'Preflight network error',
+    };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function resolveOrderedModels(
+  apiKey: string,
+  failures: Array<{ model: string; status: number; message: string }>,
+): Promise<string[]> {
+  const cached = getCachedHealthyModel();
+  if (cached) {
+    return [cached, ...MODEL_PRIORITY_LIST.filter((m) => m !== cached)];
+  }
+
+  for (let i = 0; i < MODEL_PRIORITY_LIST.length; i += 1) {
+    const candidate = MODEL_PRIORITY_LIST[i];
+    const probe = await probeModelHealth(candidate, apiKey);
+    if (probe.ok) {
+      setCachedHealthyModel(candidate);
+      return [candidate, ...MODEL_PRIORITY_LIST.slice(i + 1)];
+    }
+    failures.push({
+      model: candidate,
+      status: probe.status,
+      message: probe.message,
+    });
+  }
+
+  return [];
 }
 
 const DIAGRAM_SYSTEM_PROMPT = `You are a senior B2B AI workflow systems architect.
@@ -254,13 +341,13 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
     });
   }
 
-  const modelChain = getModelFallbackChain();
   const failures: Array<{ model: string; status: number; message: string }> = [];
+  const modelChain = await resolveOrderedModels(apiKey, failures);
 
   for (let i = 0; i < modelChain.length; i += 1) {
     const modelName = modelChain[i];
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 8_000);
+    const timer = setTimeout(() => controller.abort(), GENERATION_TIMEOUT_MS);
 
     let response: Response;
     try {
@@ -296,6 +383,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
       );
     } catch (err) {
       clearTimeout(timer);
+      invalidateCachedHealthyModel();
       const aborted = err instanceof DOMException && err.name === 'AbortError';
       const status = aborted ? 504 : 503;
       failures.push({
@@ -310,6 +398,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
     }
 
     if (!response.ok) {
+      invalidateCachedHealthyModel();
       let detail = '';
       try {
         const errJson = (await response.json()) as { error?: { message?: string } };
@@ -334,6 +423,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
     const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text?.trim() ?? '';
 
     if (!rawText) {
+      invalidateCachedHealthyModel();
       failures.push({
         model: modelName,
         status: 500,
@@ -343,6 +433,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
       break;
     }
 
+    // Refresh cache with the model that just succeeded
+    setCachedHealthyModel(modelName);
     const lastFailure = failures[failures.length - 1];
     const fallbackMeta = lastFailure
       ? { fallbackFrom: { model: lastFailure.model, status: lastFailure.status } }
