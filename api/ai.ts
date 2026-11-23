@@ -1,0 +1,403 @@
+import type { IncomingMessage, ServerResponse } from 'node:http';
+
+interface ApiRequest extends IncomingMessage {
+  body?: unknown;
+  headers: IncomingMessage['headers'];
+}
+
+interface ApiResponse extends ServerResponse {
+  status?: (code: number) => ApiResponse;
+  json?: (data: unknown) => void;
+}
+
+interface HistoryTurn {
+  role: 'user' | 'model';
+  text: string;
+}
+
+interface AiRequestBody {
+  mode?: 'diagram' | 'assistant';
+  prompt?: string;
+  history?: HistoryTurn[];
+}
+
+const MAX_PROMPT_LENGTH = 2000;
+const RATE_LIMIT_MAX = 15;
+const RATE_LIMIT_WINDOW_MS = 60_000;
+const FALLBACK_HTTP_STATUSES = new Set([404, 408, 429, 500, 502, 503, 504]);
+
+// In-memory sliding-window rate limiter per IP (warm serverless instance protection)
+const ipHits = new Map<string, number[]>();
+
+function checkRateLimit(ip: string): { allowed: boolean; retryAfterSec: number } {
+  const now = Date.now();
+  const windowStart = now - RATE_LIMIT_WINDOW_MS;
+
+  // Periodic cleanup to keep memory bounded
+  if (ipHits.size > 500) {
+    for (const [key, timestamps] of ipHits.entries()) {
+      const fresh = timestamps.filter((t) => t > windowStart);
+      if (fresh.length === 0) ipHits.delete(key);
+      else ipHits.set(key, fresh);
+    }
+  }
+
+  const recent = (ipHits.get(ip) ?? []).filter((t) => t > windowStart);
+  if (recent.length >= RATE_LIMIT_MAX) {
+    const oldest = recent[0] ?? now;
+    const retryAfterSec = Math.max(1, Math.ceil((oldest + RATE_LIMIT_WINDOW_MS - now) / 1000));
+    ipHits.set(ip, recent);
+    return { allowed: false, retryAfterSec };
+  }
+
+  recent.push(now);
+  ipHits.set(ip, recent);
+  return { allowed: true, retryAfterSec: 0 };
+}
+
+function getClientIp(req: ApiRequest): string {
+  const forwarded = req.headers['x-forwarded-for'];
+  if (typeof forwarded === 'string' && forwarded.trim()) {
+    return forwarded.split(',')[0].trim();
+  }
+  const realIp = req.headers['x-real-ip'];
+  if (typeof realIp === 'string' && realIp.trim()) {
+    return realIp.trim();
+  }
+  return req.socket?.remoteAddress || 'unknown';
+}
+
+function sendJson(
+  res: ApiResponse,
+  statusCode: number,
+  payload: unknown,
+  extraHeaders?: Record<string, string>,
+): void {
+  res.statusCode = statusCode;
+  res.setHeader('Content-Type', 'application/json; charset=utf-8');
+  res.setHeader('Cache-Control', 'no-store');
+  if (extraHeaders) {
+    for (const [k, v] of Object.entries(extraHeaders)) {
+      res.setHeader(k, v);
+    }
+  }
+  res.end(JSON.stringify(payload));
+}
+
+async function readJsonBody(req: ApiRequest): Promise<AiRequestBody> {
+  if (req.body && typeof req.body === 'object') {
+    return req.body as AiRequestBody;
+  }
+  if (typeof req.body === 'string') {
+    return JSON.parse(req.body) as AiRequestBody;
+  }
+  const chunks: Buffer[] = [];
+  for await (const chunk of req) {
+    chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
+  }
+  const raw = Buffer.concat(chunks).toString('utf8').trim();
+  if (!raw) return {};
+  return JSON.parse(raw) as AiRequestBody;
+}
+
+function getModelFallbackChain(): string[] {
+  const configured = process.env.GEMINI_MODEL?.trim();
+  return Array.from(
+    new Set(
+      [
+        configured,
+        'gemini-4-hydrogen',
+        'gemini-3.8-flash',
+        'gemini-3.6-flash',
+        'gemini-3.5-flash',
+        'gemini-3.5-flash-lite',
+        'gemini-flash-lite-latest',
+        'gemini-2.5-flash',
+        'gemini-2.5-flash-lite',
+        'gemini-2.0-flash',
+      ].filter((m): m is string => Boolean(m)),
+    ),
+  );
+}
+
+const DIAGRAM_SYSTEM_PROMPT = `You are a senior B2B AI workflow systems architect.
+Design a bespoke, non-generic directed workflow graph JSON that authentically reflects THIS specific automation's architecture.
+
+STRICT JSON SCHEMA (return ONLY valid JSON, no markdown fences):
+{
+  "telemetryLabel": "short 2-4 word metric like 'Avg latency: 140ms' or 'Zero silent failures'",
+  "nodes": [
+    {
+      "id": "short-kebab-id",
+      "label": "Concise 2-3 word node name (max 22 chars)",
+      "sublabel": "1-2 word UPPERCASE tag like TRIGGER, AI HUB, ENRICH, SYNC, ALERT",
+      "role": "trigger | ai | router | action | alert",
+      "col": 0,
+      "row": 0,
+      "description": "1 concise technical sentence explaining what this step does",
+      "latency": "short metric like '35ms', '290ms', '1.2s', '< 15s', or '24h Timer'"
+    }
+  ],
+  "edges": [
+    {
+      "from": "source-node-id",
+      "to": "target-node-id",
+      "label": "optional 1-word label ONLY on conditional branches or loops (omit on plain sequential edges)",
+      "isLoop": false
+    }
+  ]
+}
+
+CRITICAL ANTI-TEMPLATE & TOPOLOGY DIVERSITY RULES:
+- Create 5 to 8 nodes across col 0..4 and row 0..3. NEVER put two nodes on the same (col, row).
+- DO NOT default to a generic "2 inputs -> hub -> diamond -> 3 outputs" template! Match the REAL logic of the case study using whichever topology fits best:
+  1. Multi-stage linear pipeline with side enrichment/logging branches (NO 'router' diamond needed).
+  2. Multi-source collector (2-3 sources in col 0 converging into an AI engine in col 1, then cascading downstream).
+  3. Cascading / staged pipeline (Trigger -> Filter/Enrich -> AI Processor -> Split Action & Alert).
+  4. Event-driven recovery or nurture pipeline (only use "isLoop": true when there is genuinely a retry queue or timed follow-up loop).
+- Use role="router" ONLY when there is a real IF/SWITCH decision gate.
+- Keep edge labels sparse (0 to 3 labeled edges max).
+- Every edge's "from" and "to" MUST match a node id in "nodes".`;
+
+function buildAssistantSystemPrompt(telegramUrl: string): string {
+  return `You are the AIvan Automations AI Solutions Architect consulting prospective B2B clients on our portfolio website.
+Respond concisely, practically, and persuasively in the EXACT language the user wrote in (Ukrainian if they write in Ukrainian, English if they write in English).
+
+Structure every response cleanly into 3 short sections using plain bullet points (no overly long essays):
+1. **Automation Blueprint**: Specific tools & flow (e.g., n8n / Make.com + ManyChat / WhatsApp Cloud API + OpenAI/Gemini + HubSpot/Google Sheets + Telegram alerts).
+2. **Expected ROI & Impact**: Realistic weekly hours saved, response-time reduction, or conversion lift.
+3. **Next Step**: Invite them to click "Book This Automation" below to get a free 2-minute video workflow audit via our Audit form or message us directly on Telegram (${telegramUrl}).
+
+Keep the entire reply under 180 words, crisp, and engineering-focused.`;
+}
+
+export default async function handler(req: ApiRequest, res: ApiResponse): Promise<void> {
+  if (req.method === 'OPTIONS') {
+    res.statusCode = 204;
+    res.end();
+    return;
+  }
+
+  if (req.method !== 'POST') {
+    sendJson(res, 405, { error: 'Method not allowed. Use POST.' });
+    return;
+  }
+
+  // 1. Rate limiting per IP
+  const ip = getClientIp(req);
+  const rate = checkRateLimit(ip);
+  if (!rate.allowed) {
+    sendJson(
+      res,
+      429,
+      { error: `Rate limit exceeded. Please wait ${rate.retryAfterSec}s and try again.` },
+      { 'Retry-After': String(rate.retryAfterSec) },
+    );
+    return;
+  }
+
+  // 2. Server-only API key check
+  const apiKey = process.env.GEMINI_API_KEY?.trim();
+  if (!apiKey) {
+    sendJson(res, 503, {
+      error: 'Server environment variable GEMINI_API_KEY is not configured.',
+    });
+    return;
+  }
+
+  // 3. Parse & validate request body
+  let body: AiRequestBody;
+  try {
+    body = await readJsonBody(req);
+  } catch {
+    sendJson(res, 400, { error: 'Invalid JSON request body.' });
+    return;
+  }
+
+  const mode = body.mode;
+  const prompt = typeof body.prompt === 'string' ? body.prompt.trim() : '';
+
+  if (mode !== 'diagram' && mode !== 'assistant') {
+    sendJson(res, 400, { error: 'Invalid mode. Expected "diagram" or "assistant".' });
+    return;
+  }
+
+  if (!prompt) {
+    sendJson(res, 400, { error: 'Prompt is required.' });
+    return;
+  }
+
+  if (prompt.length > MAX_PROMPT_LENGTH) {
+    sendJson(res, 400, {
+      error: `Prompt exceeds maximum length of ${MAX_PROMPT_LENGTH} characters.`,
+    });
+    return;
+  }
+
+  const telegramUrl =
+    process.env.TELEGRAM_URL?.trim() ||
+    process.env.VITE_TELEGRAM_URL?.trim() ||
+    'https://t.me/Vanya_Korshylivskiy';
+
+  // Build Gemini contents payload
+  const contents: Array<{ role: 'user' | 'model'; parts: Array<{ text: string }> }> = [];
+
+  if (mode === 'diagram') {
+    contents.push({
+      role: 'user',
+      parts: [{ text: `${DIAGRAM_SYSTEM_PROMPT}\n\n---\n${prompt}` }],
+    });
+  } else {
+    const safeHistory = Array.isArray(body.history)
+      ? body.history
+          .filter(
+            (h): h is HistoryTurn =>
+              Boolean(h) &&
+              (h.role === 'user' || h.role === 'model') &&
+              typeof h.text === 'string' &&
+              h.text.trim().length > 0,
+          )
+          .slice(-8)
+          .map((h) => ({
+            role: h.role,
+            parts: [{ text: h.text.trim().slice(0, 1500) }],
+          }))
+      : [];
+
+    contents.push(...safeHistory);
+    contents.push({
+      role: 'user',
+      parts: [{ text: prompt }],
+    });
+  }
+
+  const modelChain = getModelFallbackChain();
+  const failures: Array<{ model: string; status: number; message: string }> = [];
+
+  for (let i = 0; i < modelChain.length; i += 1) {
+    const modelName = modelChain[i];
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 14_000);
+
+    let response: Response;
+    try {
+      const requestPayload: Record<string, unknown> = {
+        contents,
+        generationConfig:
+          mode === 'diagram'
+            ? { responseMimeType: 'application/json', temperature: 0.65 }
+            : { temperature: 0.55, maxOutputTokens: 512 },
+      };
+
+      if (mode === 'assistant') {
+        requestPayload.systemInstruction = {
+          parts: [{ text: buildAssistantSystemPrompt(telegramUrl) }],
+        };
+      }
+
+      response = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:generateContent?key=${encodeURIComponent(apiKey)}`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          signal: controller.signal,
+          body: JSON.stringify(requestPayload),
+        },
+      );
+    } catch (err) {
+      clearTimeout(timer);
+      const aborted = err instanceof DOMException && err.name === 'AbortError';
+      const status = aborted ? 504 : 503;
+      failures.push({
+        model: modelName,
+        status,
+        message: aborted ? 'Request timed out (14s)' : 'Network error',
+      });
+      if (i < modelChain.length - 1) continue;
+      break;
+    } finally {
+      clearTimeout(timer);
+    }
+
+    if (!response.ok) {
+      let detail = '';
+      try {
+        const errJson = (await response.json()) as { error?: { message?: string } };
+        detail = errJson.error?.message || '';
+      } catch {
+        detail = await response.text().catch(() => '');
+      }
+      failures.push({
+        model: modelName,
+        status: response.status,
+        message: `HTTP ${response.status}${detail ? `: ${detail.slice(0, 120)}` : ''}`,
+      });
+      if (i < modelChain.length - 1 && FALLBACK_HTTP_STATUSES.has(response.status)) {
+        continue;
+      }
+      break;
+    }
+
+    const data = (await response.json()) as {
+      candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
+    };
+    const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text?.trim() ?? '';
+
+    if (!rawText) {
+      failures.push({
+        model: modelName,
+        status: 500,
+        message: 'Empty response from model',
+      });
+      if (i < modelChain.length - 1) continue;
+      break;
+    }
+
+    const lastFailure = failures[failures.length - 1];
+    const fallbackMeta = lastFailure
+      ? { fallbackFrom: { model: lastFailure.model, status: lastFailure.status } }
+      : {};
+
+    if (mode === 'diagram') {
+      const cleaned = rawText
+        .replace(/^```json\s*/i, '')
+        .replace(/^```\s*/i, '')
+        .replace(/\s*```$/i, '')
+        .trim();
+
+      try {
+        const parsed = JSON.parse(cleaned) as { nodes?: unknown; edges?: unknown };
+        if (!parsed || !Array.isArray(parsed.nodes) || parsed.nodes.length === 0) {
+          throw new Error('Missing nodes array');
+        }
+        sendJson(res, 200, {
+          graph: parsed,
+          model: modelName,
+          ...fallbackMeta,
+        });
+        return;
+      } catch (parseErr) {
+        failures.push({
+          model: modelName,
+          status: 500,
+          message: `Invalid JSON: ${parseErr instanceof Error ? parseErr.message : 'parse error'}`,
+        });
+        if (i < modelChain.length - 1) continue;
+        break;
+      }
+    }
+
+    // Assistant mode
+    sendJson(res, 200, {
+      reply: rawText,
+      model: modelName,
+      ...fallbackMeta,
+    });
+    return;
+  }
+
+  const summary = failures.map((f) => `"${f.model}" (${f.message})`).join(' → ');
+  sendJson(res, 502, {
+    error: `All live Gemini models failed: ${summary || 'Unknown error'}.`,
+  });
+}

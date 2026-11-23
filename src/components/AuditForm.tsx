@@ -1,6 +1,10 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { CheckCircle2, Loader2, Lock, Rocket, ShieldCheck, Video } from 'lucide-react';
 import type { AuditFormPayload } from '../types/caseStudy';
+
+interface AuditFormProps {
+  prefilledNotes?: string;
+}
 
 const BOTTLENECKS = [
   'Slow DM Replies',
@@ -12,7 +16,7 @@ const BOTTLENECKS = [
 const COOLDOWN_KEY = 'aivan_audit_last_submit_ts';
 const COOLDOWN_MS = 30_000;
 
-export function AuditForm() {
+export function AuditForm({ prefilledNotes }: AuditFormProps) {
   const [contact, setContact] = useState('');
   const [businessUrl, setBusinessUrl] = useState('');
   const [bottleneck, setBottleneck] = useState<string>(BOTTLENECKS[0]);
@@ -22,6 +26,15 @@ export function AuditForm() {
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState('');
   const [usedDemoMode, setUsedDemoMode] = useState(false);
+
+  useEffect(() => {
+    if (prefilledNotes) {
+      setNotes(prefilledNotes);
+      if (status === 'success') {
+        setStatus('idle');
+      }
+    }
+  }, [prefilledNotes, status]);
 
   const webhookUrl = import.meta.env.VITE_AUDIT_WEBHOOK_URL?.trim() ?? '';
 

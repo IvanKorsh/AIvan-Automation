@@ -32,10 +32,8 @@ import {
 } from '../services/caseStudies';
 import {
   buildFallbackGraphFromStack,
-  GEMINI_MODEL,
   generateLocalSmartGraph,
   generateWorkflowGraphWithAI,
-  isGeminiConfigured,
   sanitizeWorkflowGraph,
 } from '../services/workflowGenerator';
 import type { CaseStudy, CaseStudyInput } from '../types/caseStudy';
@@ -102,9 +100,7 @@ export function AdminDashboard({ user, onSignOut }: AdminDashboardProps) {
   // AI Architecture Generator & JSON editor state
   const [aiPrompt, setAiPrompt] = useState('');
   const [generatingGraph, setGeneratingGraph] = useState(false);
-  const [graphEngine, setGraphEngine] = useState<'edge-function' | 'gemini' | 'local' | null>(
-    null,
-  );
+  const [graphEngine, setGraphEngine] = useState<'serverless' | 'local' | null>(null);
   const [activeModelBadge, setActiveModelBadge] = useState<string | null>(null);
   const [graphStatus, setGraphStatus] = useState<{
     type: 'success' | 'error' | 'info';
@@ -200,24 +196,22 @@ export function AdminDashboard({ user, onSignOut }: AdminDashboardProps) {
       setForm((prev) => ({ ...prev, workflowGraph: result.graph }));
       setJsonDraft(JSON.stringify(result.graph, null, 2));
       setGraphEngine(result.engine);
-      if (result.engine === 'edge-function' || result.engine === 'gemini') {
-        const prefix = result.engine === 'edge-function' ? 'Secure Proxy' : 'Live';
+      if (result.engine === 'serverless') {
         const badgeText = result.fallbackFrom
-          ? `${prefix}: ${result.model} (fallback from ${result.fallbackFrom.status})`
-          : `${prefix}: ${result.model}`;
+          ? `Live: ${result.model} (fallback from ${result.fallbackFrom.status})`
+          : `Live: ${result.model}`;
         setActiveModelBadge(badgeText);
         setGraphStatus({
           type: 'success',
           message: result.fallbackFrom
-            ? `${badgeText} · Generated ${result.graph.nodes.length} nodes & ${result.graph.edges.length} edges after ${result.fallbackFrom.model} returned HTTP ${result.fallbackFrom.status}.`
-            : `${badgeText} · Generated ${result.graph.nodes.length} nodes & ${result.graph.edges.length} edges.`,
+            ? `${badgeText} · Generated ${result.graph.nodes.length} nodes & ${result.graph.edges.length} edges via /api/ai after ${result.fallbackFrom.model} returned HTTP ${result.fallbackFrom.status}.`
+            : `${badgeText} · Generated ${result.graph.nodes.length} nodes & ${result.graph.edges.length} edges securely via /api/ai.`,
         });
       } else {
         setActiveModelBadge('Local Smart Parser');
         setGraphStatus({
           type: 'info',
-          message:
-            'Local Smart Parser used (VITE_GEMINI_API_KEY is empty in .env). Add your key and restart dev server for live Gemini.',
+          message: 'Local Smart Parser applied.',
         });
       }
     } catch (err) {
@@ -801,8 +795,7 @@ export function AdminDashboard({ user, onSignOut }: AdminDashboardProps) {
                     </p>
                   </div>
                   <span className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 font-mono text-[10px] text-[#4CD7F6]">
-                    {activeModelBadge ??
-                      (isGeminiConfigured ? `Live: ${GEMINI_MODEL}` : 'Local Smart Parser')}
+                    {activeModelBadge ?? 'Serverless: /api/ai'}
                   </span>
                 </div>
 

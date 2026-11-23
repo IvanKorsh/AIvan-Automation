@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { AiConsultant } from '../components/AiConsultant';
 import { AuditForm } from '../components/AuditForm';
 import { CaseCarousel } from '../components/CaseCarousel';
 import { CaseModal } from '../components/CaseModal';
@@ -13,6 +14,7 @@ export function LandingPage() {
   const [cases, setCases] = useState<CaseStudy[]>([]);
   const [loading, setLoading] = useState(true);
   const [selectedCase, setSelectedCase] = useState<CaseStudy | null>(null);
+  const [auditPrefill, setAuditPrefill] = useState('');
 
   useEffect(() => {
     let active = true;
@@ -35,8 +37,9 @@ export function LandingPage() {
       <main>
         <Hero />
         <CaseCarousel cases={cases} loading={loading} onSelectCase={setSelectedCase} />
+        <AiConsultant onBookAutomation={setAuditPrefill} />
         <MonitoringSection />
-        <AuditForm />
+        <AuditForm prefilledNotes={auditPrefill} />
       </main>
       <Footer />
       <CaseModal caseStudy={selectedCase} onClose={() => setSelectedCase(null)} />

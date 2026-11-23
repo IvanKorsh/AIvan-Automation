@@ -7,6 +7,7 @@ export function Navbar() {
 
   const navLinks = [
     { label: 'Case Studies', href: '#case-studies' },
+    { label: 'AI Blueprint', href: '#ai-consultant' },
     { label: '24/7 Monitoring', href: '#monitoring' },
     { label: 'Free Audit', href: '#free-audit' },
   ];
