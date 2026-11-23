@@ -28,13 +28,14 @@ export function AiConsultant({ onBookAutomation }: AiConsultantProps) {
   const [messages, setMessages] = useState<ConsultantMessage[]>([]);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState('');
+  const [busyFallback, setBusyFallback] = useState<'en' | 'ua' | null>(null);
 
   const submitPrompt = async (rawPrompt: string) => {
     const trimmed = rawPrompt.trim();
     if (!trimmed || loading) return;
 
-    setError('');
+    const isUkrainian = /[\u0400-\u04FF]/.test(trimmed);
+    setBusyFallback(null);
     setInput('');
     const nextHistory: ConsultantMessage[] = [...messages, { role: 'user', text: trimmed }];
     setMessages(nextHistory);
@@ -47,15 +48,11 @@ export function AiConsultant({ onBookAutomation }: AiConsultantProps) {
         {
           role: 'model',
           text: result.reply,
-          model: result.model,
         },
       ]);
-    } catch (err) {
-      setError(
-        err instanceof Error
-          ? err.message
-          : 'Could not reach the AI Solutions Architect right now.',
-      );
+    } catch {
+      // Never expose raw API error chains or model names to visitors
+      setBusyFallback(isUkrainian ? 'ua' : 'en');
     } finally {
       setLoading(false);
     }
@@ -128,7 +125,7 @@ export function AiConsultant({ onBookAutomation }: AiConsultantProps) {
                   type="button"
                   onClick={() => {
                     setMessages([]);
-                    setError('');
+                    setBusyFallback(null);
                   }}
                   className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.03] px-2.5 py-1.5 font-mono text-[11px] text-[#C7C4D7] transition-colors hover:border-[#4CD7F6]/40 hover:text-white"
                 >
@@ -203,11 +200,9 @@ export function AiConsultant({ onBookAutomation }: AiConsultantProps) {
                                 Telegram
                               </a>
                             </div>
-                            {msg.model && (
-                              <span className="font-mono text-[10px] text-[#908FA0]">
-                                {msg.model}
-                              </span>
-                            )}
+                            <span className="font-mono text-[10px] text-[#908FA0]">
+                              AIvan Architect
+                            </span>
                           </div>
                         )}
                       </div>
@@ -233,16 +228,32 @@ export function AiConsultant({ onBookAutomation }: AiConsultantProps) {
                 </div>
               )}
 
-              {/* Error Alert */}
-              {error && (
-                <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-400/30 bg-amber-500/10 px-4 py-3 text-xs text-amber-200">
-                  <span>{error}</span>
-                  <a
-                    href="#free-audit"
-                    className="shrink-0 font-semibold text-[#4CD7F6] underline underline-offset-2"
-                  >
-                    Use Free Audit Form →
-                  </a>
+              {/* Friendly High-Traffic Fallback Banner (Never Exposes Raw API Logs) */}
+              {busyFallback && (
+                <div className="mb-4 flex flex-col gap-3 rounded-2xl border border-[#4CD7F6]/25 bg-[#141A29]/95 p-4 text-xs leading-relaxed text-[#DFE2EF] sm:flex-row sm:items-center sm:justify-between">
+                  <p className="max-w-xl">
+                    {busyFallback === 'ua'
+                      ? 'Наш AI-архітектор зараз обробляє високе навантаження. Опишіть задачу у формі безкоштовного аудиту нижче або напишіть нам у Telegram — підготуємо персональний план автоматизації протягом 2 годин.'
+                      : 'Our AI architect is currently handling high traffic. Describe your task in our Free Audit Form below or message us directly on Telegram for a custom blueprint within 2 hours.'}
+                  </p>
+                  <div className="flex shrink-0 flex-wrap items-center gap-2">
+                    <a
+                      href="#free-audit"
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#8083FF] to-[#494BD6] px-3.5 py-2 text-xs font-semibold text-white shadow-[0_0_16px_rgba(128,131,255,0.35)] transition-all hover:brightness-110"
+                    >
+                      <span>{busyFallback === 'ua' ? 'Форма аудиту' : 'Use Free Audit Form'}</span>
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </a>
+                    <a
+                      href={CONTACT_CONFIG.telegramUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-[#4CD7F6]/35 bg-[#0A0E17] px-3.5 py-2 text-xs font-semibold text-[#4CD7F6] transition-colors hover:border-[#4CD7F6] hover:bg-[#4CD7F6]/10"
+                    >
+                      <Send className="h-3 w-3" />
+                      Telegram
+                    </a>
+                  </div>
                 </div>
               )}
 

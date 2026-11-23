@@ -102,20 +102,15 @@ async function readJsonBody(req: ApiRequest): Promise<AiRequestBody> {
 
 function getModelFallbackChain(): string[] {
   const configured = process.env.GEMINI_MODEL?.trim();
+  const activeDefaults = [
+    'gemini-3.8-flash',
+    'gemini-3.6-flash',
+    'gemini-3.5-flash-lite',
+    'gemini-4-hydrogen',
+  ];
   return Array.from(
     new Set(
-      [
-        configured,
-        'gemini-4-hydrogen',
-        'gemini-3.8-flash',
-        'gemini-3.6-flash',
-        'gemini-3.5-flash',
-        'gemini-3.5-flash-lite',
-        'gemini-flash-lite-latest',
-        'gemini-2.5-flash',
-        'gemini-2.5-flash-lite',
-        'gemini-2.0-flash',
-      ].filter((m): m is string => Boolean(m)),
+      [configured, ...activeDefaults].filter((m): m is string => Boolean(m)),
     ),
   );
 }
@@ -161,14 +156,12 @@ CRITICAL ANTI-TEMPLATE & TOPOLOGY DIVERSITY RULES:
 
 function buildAssistantSystemPrompt(telegramUrl: string): string {
   return `You are the AIvan Automations AI Solutions Architect consulting prospective B2B clients on our portfolio website.
-Respond concisely, practically, and persuasively in the EXACT language the user wrote in (Ukrainian if they write in Ukrainian, English if they write in English).
+Respond in the EXACT language the user wrote in (Ukrainian if they write in Ukrainian, English if they write in English).
 
-Structure every response cleanly into 3 short sections using plain bullet points (no overly long essays):
-1. **Automation Blueprint**: Specific tools & flow (e.g., n8n / Make.com + ManyChat / WhatsApp Cloud API + OpenAI/Gemini + HubSpot/Google Sheets + Telegram alerts).
-2. **Expected ROI & Impact**: Realistic weekly hours saved, response-time reduction, or conversion lift.
-3. **Next Step**: Invite them to click "Book This Automation" below to get a free 2-minute video workflow audit via our Audit form or message us directly on Telegram (${telegramUrl}).
-
-Keep the entire reply under 180 words, crisp, and engineering-focused.`;
+Give a complete, crisp, well-structured response in 3–4 short bullet points (~140–180 words max) and ALWAYS finish your final sentence cleanly:
+• **Automation Blueprint**: Concrete stack & workflow steps (e.g., n8n / Make.com + ManyChat / WhatsApp Cloud API + AI + CRM / Google Sheets + Telegram).
+• **Expected ROI & Impact**: Realistic weekly hours saved, speed-to-lead improvement, or conversion lift.
+• **Next Step**: Invite them to click "Book This Automation" below for a free 2-minute video workflow audit or message us on Telegram (${telegramUrl}).`;
 }
 
 export default async function handler(req: ApiRequest, res: ApiResponse): Promise<void> {
@@ -277,7 +270,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse): Promis
   for (let i = 0; i < modelChain.length; i += 1) {
     const modelName = modelChain[i];
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 14_000);
+    const timer = setTimeout(() => controller.abort(), 8_000);
 
     let response: Response;
     try {
@@ -285,8 +278,15 @@ export default async function handler(req: ApiRequest, res: ApiResponse): Promis
         contents,
         generationConfig:
           mode === 'diagram'
-            ? { responseMimeType: 'application/json', temperature: 0.65 }
-            : { temperature: 0.55, maxOutputTokens: 512 },
+            ? {
+                responseMimeType: 'application/json',
+                temperature: 0.65,
+                maxOutputTokens: 2048,
+              }
+            : {
+                temperature: 0.55,
+                maxOutputTokens: 1024,
+              },
       };
 
       if (mode === 'assistant') {
@@ -311,7 +311,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse): Promis
       failures.push({
         model: modelName,
         status,
-        message: aborted ? 'Request timed out (14s)' : 'Network error',
+        message: aborted ? 'Request timed out (8s)' : 'Network error',
       });
       if (i < modelChain.length - 1) continue;
       break;
@@ -397,6 +397,14 @@ export default async function handler(req: ApiRequest, res: ApiResponse): Promis
   }
 
   const summary = failures.map((f) => `"${f.model}" (${f.message})`).join(' → ');
+  if (mode === 'assistant') {
+    console.error('[api/ai assistant] All models failed:', summary);
+    sendJson(res, 503, {
+      error: 'HIGH_TRAFFIC',
+    });
+    return;
+  }
+
   sendJson(res, 502, {
     error: `All live Gemini models failed: ${summary || 'Unknown error'}.`,
   });
