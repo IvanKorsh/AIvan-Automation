@@ -1,0 +1,269 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2472.3565 1410.45" width="2472.3565" height="1410.45" style="--bg:#18181B;--fg:#F4F4F5;--line:#71717A;--muted:#A1A1AA;--surface:#27272A;--border:#3F3F46;background:var(--bg)">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap');
+  text { font-family: 'Inter', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="seq-arrow" markerWidth="8" markerHeight="5" refX="8" refY="2.5" orient="auto-start-reverse">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" />
+  </marker>
+  <marker id="seq-arrow-open" markerWidth="8" markerHeight="5" refX="8" refY="2.5" orient="auto-start-reverse">
+    <polyline points="0 0, 8 2.5, 0 5" fill="none" stroke="var(--_arrow)" stroke-width="1" />
+  </marker>
+</defs>
+<line class="lifeline" data-actor="Trader" x1="88.10050000000001" y1="92.45" x2="88.10050000000001" y2="1380.45" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="Chart" x1="418.2765" y1="70" x2="418.2765" y2="1380.45" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="Editor" x1="878.5385000000001" y1="70" x2="878.5385000000001" y2="1380.45" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="API" x1="1245.2485000000001" y1="70" x2="1245.2485000000001" y2="1380.45" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="Market" x1="1717.0965" y1="70" x2="1717.0965" y2="1380.45" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="Providers" x1="2036.8805000000002" y1="70" x2="2036.8805000000002" y2="1380.45" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="DB" x1="2292.746" y1="70" x2="2292.746" y2="1380.45" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<g class="block" data-type="alt" data-label="Кеш відсутній або протермінований">
+  <rect x="1631.9530000000002" y="300.45" width="810.4034999999997" height="210" rx="0" ry="0" fill="none" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="1631.9530000000002" y="300.45" width="276" height="20" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="1639.9530000000002" y="310.45" font-size="11" font-weight="600" fill="var(--_text-sec)" dy="3.8499999999999996">alt [Кеш відсутній або протермінований]</text>
+</g>
+<g class="message" data-from="Trader" data-to="Editor" data-label="Обирає актив (напр. GBPUSD або NQ) та таймфрейм (15m / 1H / 4H)" data-line-style="solid" data-arrow-head="filled" data-self="false" data-step="1">
+  <line x1="88.10050000000001" y1="112.45" x2="878.5385000000001" y2="112.45" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="309.31950000000006" y="94.3" width="348" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="483.31950000000006" y="102.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Обирає актив (напр. GBPUSD або NQ) та таймфрейм (15m / 1H / 4H)</text>
+  <circle class="sequence-number" cx="88.10050000000001" cy="112.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="88.10050000000001" y="112.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">1</text>
+</g>
+<g class="message" data-from="Editor" data-to="Chart" data-label="Ініціалізує чистий графік для обраного символу" data-line-style="solid" data-arrow-head="filled" data-self="false" data-step="2">
+  <line x1="878.5385000000001" y1="152.45" x2="418.2765" y2="152.45" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="505.4075" y="134.29999999999998" width="286" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="648.4075" y="142.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Ініціалізує чистий графік для обраного символу</text>
+  <circle class="sequence-number" cx="878.5385000000001" cy="152.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="878.5385000000001" y="152.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">2</text>
+</g>
+<g class="message" data-from="Chart" data-to="API" data-label="GET /api/sandbox/klines?symbol=GBPUSD&amp;timeframe=15m&amp;target_date=..." data-line-style="solid" data-arrow-head="filled" data-self="false" data-step="3">
+  <line x1="418.2765" y1="192.45" x2="1245.2485000000001" y2="192.45" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="636.2625" y="174.29999999999998" width="391" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="831.7625" y="182.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">GET /api/sandbox/klines?symbol=GBPUSD&amp;timeframe=15m&amp;target_date=...</text>
+  <circle class="sequence-number" cx="418.2765" cy="192.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="418.2765" y="192.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">3</text>
+</g>
+<g class="message" data-from="API" data-to="Market" data-label="get_market_klines() — розрахунок історичного вікна UTC" data-line-style="solid" data-arrow-head="filled" data-self="false" data-step="4">
+  <line x1="1245.2485000000001" y1="232.45" x2="1717.0965" y2="232.45" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="1321.1725000000001" y="214.29999999999998" width="320" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="1481.1725000000001" y="222.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">get_market_klines() — розрахунок історичного вікна UTC</text>
+  <circle class="sequence-number" cx="1245.2485000000001" cy="232.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="1245.2485000000001" y="232.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">4</text>
+</g>
+<g class="message" data-from="Market" data-to="DB" data-label="Перевірка локального кешу свічок (market_cache.db)" data-line-style="solid" data-arrow-head="filled" data-self="false" data-step="5">
+  <line x1="1717.0965" y1="272.45" x2="2292.746" y2="272.45" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="1853.92125" y="254.29999999999998" width="302" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="2004.92125" y="262.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Перевірка локального кешу свічок (market_cache.db)</text>
+  <circle class="sequence-number" cx="1717.0965" cy="272.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="1717.0965" y="272.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">5</text>
+</g>
+<g class="message" data-from="Market" data-to="Providers" data-label="Запит OHLCV свічок (Yahoo GBPUSD=X / Binance)" data-line-style="solid" data-arrow-head="filled" data-self="false" data-step="6">
+  <line x1="1717.0965" y1="340.45" x2="2036.8805000000002" y2="340.45" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="1737.4885000000002" y="322.3" width="279" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="1876.9885000000002" y="330.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Запит OHLCV свічок (Yahoo GBPUSD=X / Binance)</text>
+  <circle class="sequence-number" cx="1717.0965" cy="340.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="1717.0965" y="340.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">6</text>
+</g>
+<g class="message" data-from="Providers" data-to="Market" data-label="Сирі свічкові дані + поточний тік" data-line-style="dashed" data-arrow-head="filled" data-self="false" data-step="7">
+  <line x1="2036.8805000000002" y1="380.45" x2="1717.0965" y2="380.45" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <rect x="1776.4885000000002" y="362.3" width="201" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="1876.9885000000002" y="370.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Сирі свічкові дані + поточний тік</text>
+  <circle class="sequence-number" cx="2036.8805000000002" cy="380.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="2036.8805000000002" y="380.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">7</text>
+</g>
+<g class="message" data-from="Market" data-to="Market" data-label="Вирівнювання інтервалів та агрегація (1H -&gt; 4H)" data-line-style="solid" data-arrow-head="filled" data-self="true" data-step="8">
+  <polyline points="1717.0965,420.45 1747.0965,420.45 1747.0965,440.45 1717.0965,440.45" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="1752.0965" y="422.3" width="277" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="1755.0965" y="430.45" font-size="11" text-anchor="start" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Вирівнювання інтервалів та агрегація (1H -&gt; 4H)</text>
+  <circle class="sequence-number" cx="1717.0965" cy="420.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="1717.0965" y="420.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">8</text>
+</g>
+<g class="message" data-from="Market" data-to="DB" data-label="Запис у market_cache.db (TTL 7 днів для історії / 60с для live)" data-line-style="solid" data-arrow-head="filled" data-self="false" data-step="9">
+  <line x1="1717.0965" y1="490.45" x2="2292.746" y2="490.45" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="1830.92125" y="472.3" width="348" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="2004.92125" y="480.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Запис у market_cache.db (TTL 7 днів для історії / 60с для live)</text>
+  <circle class="sequence-number" cx="1717.0965" cy="490.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="1717.0965" y="490.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">9</text>
+</g>
+<g class="message" data-from="Market" data-to="Chart" data-label="Масив нормалізованих OHLCV свічок" data-line-style="dashed" data-arrow-head="filled" data-self="false" data-step="10">
+  <line x1="1717.0965" y1="530.45" x2="418.2765" y2="530.45" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <rect x="959.1865" y="512.3000000000001" width="217" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="1067.6865" y="520.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Масив нормалізованих OHLCV свічок</text>
+  <circle class="sequence-number" cx="1717.0965" cy="530.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="1717.0965" y="530.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">10</text>
+</g>
+<g class="message" data-from="Chart" data-to="Trader" data-label="Відображає чистий свічковий графік" data-line-style="dashed" data-arrow-head="filled" data-self="false" data-step="11">
+  <line x1="418.2765" y1="570.45" x2="88.10050000000001" y2="570.45" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <rect x="144.6885" y="552.3000000000001" width="217" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="253.1885" y="560.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Відображає чистий свічковий графік</text>
+  <circle class="sequence-number" cx="418.2765" cy="570.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="418.2765" y="570.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">11</text>
+</g>
+<g class="message" data-from="Trader" data-to="Chart" data-label="Натискає &quot;Додати позицію&quot; та клікає у свічку входу" data-line-style="solid" data-arrow-head="filled" data-self="false" data-step="12">
+  <line x1="88.10050000000001" y1="610.45" x2="418.2765" y2="610.45" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="105.1885" y="592.3000000000001" width="296" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="253.1885" y="600.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Натискає &quot;Додати позицію&quot; та клікає у свічку входу</text>
+  <circle class="sequence-number" cx="88.10050000000001" cy="610.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="88.10050000000001" y="610.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">12</text>
+</g>
+<g class="message" data-from="Chart" data-to="Chart" data-label="Магніт OHLC + розрахунок пропорційних SL / TP і точного часу свічки" data-line-style="solid" data-arrow-head="filled" data-self="true" data-step="13">
+  <polyline points="418.2765,650.45 448.2765,650.45 448.2765,670.45 418.2765,670.45" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="453.2765" y="652.3000000000001" width="403" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="456.2765" y="660.45" font-size="11" text-anchor="start" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Магніт OHLC + розрахунок пропорційних SL / TP і точного часу свічки</text>
+  <circle class="sequence-number" cx="418.2765" cy="650.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="418.2765" y="650.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">13</text>
+</g>
+<g class="message" data-from="Chart" data-to="Editor" data-label="onEntryTimeChange(entry_date, entry_time) + onPriceLevelsChange(Entry, SL, TP, R:R)" data-line-style="dashed" data-arrow-head="filled" data-self="false" data-step="14">
+  <line x1="418.2765" y1="720.45" x2="878.5385000000001" y2="720.45" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <rect x="416.4075" y="702.3000000000001" width="464" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="648.4075" y="710.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">onEntryTimeChange(entry_date, entry_time) + onPriceLevelsChange(Entry, SL, TP, R:R)</text>
+  <circle class="sequence-number" cx="418.2765" cy="720.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="418.2765" y="720.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">14</text>
+</g>
+<g class="message" data-from="Editor" data-to="Editor" data-label="Миттєвий запис чернетки у LocalStorage (300ms debounce)" data-line-style="solid" data-arrow-head="filled" data-self="true" data-step="15">
+  <polyline points="878.5385000000001,760.45 908.5385000000001,760.45 908.5385000000001,780.45 878.5385000000001,780.45" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="913.5385000000001" y="762.3000000000001" width="328" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="916.5385000000001" y="770.45" font-size="11" text-anchor="start" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Миттєвий запис чернетки у LocalStorage (300ms debounce)</text>
+  <circle class="sequence-number" cx="878.5385000000001" cy="760.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="878.5385000000001" y="760.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">15</text>
+</g>
+<g class="message" data-from="Editor" data-to="API" data-label="PUT /api/v1/drafts/{draft_id} (фонова синхронізація кожні 4с)" data-line-style="solid" data-arrow-head="filled" data-self="false" data-step="16">
+  <line x1="878.5385000000001" y1="830.45" x2="1245.2485000000001" y2="830.45" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="895.8935000000001" y="812.3000000000001" width="332" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="1061.8935000000001" y="820.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">PUT /api/v1/drafts/{draft_id} (фонова синхронізація кожні 4с)</text>
+  <circle class="sequence-number" cx="878.5385000000001" cy="830.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="878.5385000000001" y="830.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">16</text>
+</g>
+<g class="message" data-from="API" data-to="DB" data-label="Збереження JSON-чернетки" data-line-style="solid" data-arrow-head="filled" data-self="false" data-step="17">
+  <line x1="1245.2485000000001" y1="870.45" x2="2292.746" y2="870.45" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="1687.4972500000001" y="852.3000000000001" width="163" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="1768.9972500000001" y="860.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Збереження JSON-чернетки</text>
+  <circle class="sequence-number" cx="1245.2485000000001" cy="870.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="1245.2485000000001" y="870.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">17</text>
+</g>
+<g class="message" data-from="Trader" data-to="Editor" data-label="Натискає &quot;Зберегти угоду&quot; (Ctrl+S)" data-line-style="solid" data-arrow-head="filled" data-self="false" data-step="18">
+  <line x1="88.10050000000001" y1="910.45" x2="878.5385000000001" y2="910.45" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="384.81950000000006" y="892.3000000000001" width="197" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="483.31950000000006" y="900.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Натискає &quot;Зберегти угоду&quot; (Ctrl+S)</text>
+  <circle class="sequence-number" cx="88.10050000000001" cy="910.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="88.10050000000001" y="910.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">18</text>
+</g>
+<g class="message" data-from="Editor" data-to="API" data-label="POST /api/v1/journal/ideas" data-line-style="solid" data-arrow-head="filled" data-self="false" data-step="19">
+  <line x1="878.5385000000001" y1="950.45" x2="1245.2485000000001" y2="950.45" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="989.3935000000001" y="932.3000000000001" width="145" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="1061.8935000000001" y="940.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">POST /api/v1/journal/ideas</text>
+  <circle class="sequence-number" cx="878.5385000000001" cy="950.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="878.5385000000001" y="950.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">19</text>
+</g>
+<g class="message" data-from="API" data-to="API" data-label="CalculationService: авто-визначення сесії (London / NY AM) та валідація R/PnL" data-line-style="solid" data-arrow-head="filled" data-self="true" data-step="20">
+  <polyline points="1245.2485000000001,990.45 1275.2485000000001,990.45 1275.2485000000001,1010.45 1245.2485000000001,1010.45" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="1280.2485000000001" y="992.3000000000001" width="444" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="1283.2485000000001" y="1000.45" font-size="11" text-anchor="start" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">CalculationService: авто-визначення сесії (London / NY AM) та валідація R/PnL</text>
+  <circle class="sequence-number" cx="1245.2485000000001" cy="990.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="1245.2485000000001" y="990.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">20</text>
+</g>
+<g class="message" data-from="API" data-to="DB" data-label="Транзакційний запис TradingIdea + N Executions + DescriptionBlocks" data-line-style="solid" data-arrow-head="filled" data-self="false" data-step="21">
+  <line x1="1245.2485000000001" y1="1060.45" x2="2292.746" y2="1060.45" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="1578.9972500000001" y="1042.3" width="380" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="1768.9972500000001" y="1050.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Транзакційний запис TradingIdea + N Executions + DescriptionBlocks</text>
+  <circle class="sequence-number" cx="1245.2485000000001" cy="1060.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="1245.2485000000001" y="1060.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">21</text>
+</g>
+<g class="message" data-from="API" data-to="Editor" data-label="200 OK (TradingIdeaDetailResponse)" data-line-style="dashed" data-arrow-head="filled" data-self="false" data-step="22">
+  <line x1="1245.2485000000001" y1="1100.45" x2="878.5385000000001" y2="1100.45" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <rect x="961.8935000000001" y="1082.3" width="200" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="1061.8935000000001" y="1090.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">200 OK (TradingIdeaDetailResponse)</text>
+  <circle class="sequence-number" cx="1245.2485000000001" cy="1100.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="1245.2485000000001" y="1100.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">22</text>
+</g>
+<g class="message" data-from="Trader" data-to="Chart" data-label="Натискає &quot;Аудит 2h&quot; на закритій угоді (BE або Stop Loss)" data-line-style="solid" data-arrow-head="filled" data-self="false" data-step="23">
+  <line x1="88.10050000000001" y1="1140.45" x2="418.2765" y2="1140.45" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="92.6885" y="1122.3" width="321" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="253.1885" y="1130.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Натискає &quot;Аудит 2h&quot; на закритій угоді (BE або Stop Loss)</text>
+  <circle class="sequence-number" cx="88.10050000000001" cy="1140.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="88.10050000000001" y="1140.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">23</text>
+</g>
+<g class="message" data-from="Chart" data-to="API" data-label="GET /api/sandbox/post-exit-audit (exit_date, exit_time, entry, sl, tp)" data-line-style="solid" data-arrow-head="filled" data-self="false" data-step="24">
+  <line x1="418.2765" y1="1180.45" x2="1245.2485000000001" y2="1180.45" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="661.2625" y="1162.3" width="341" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="831.7625" y="1170.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">GET /api/sandbox/post-exit-audit (exit_date, exit_time, entry, sl, tp)</text>
+  <circle class="sequence-number" cx="418.2765" cy="1180.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="418.2765" y="1180.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">24</text>
+</g>
+<g class="message" data-from="API" data-to="Market" data-label="audit_post_exit_behavior() — аналіз 24 свічок (5m) після моменту виходу" data-line-style="solid" data-arrow-head="filled" data-self="false" data-step="25">
+  <line x1="1245.2485000000001" y1="1220.45" x2="1717.0965" y2="1220.45" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="1281.6725000000001" y="1202.3" width="399" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="1481.1725000000001" y="1210.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">audit_post_exit_behavior() — аналіз 24 свічок (5m) після моменту виходу</text>
+  <circle class="sequence-number" cx="1245.2485000000001" cy="1220.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="1245.2485000000001" y="1220.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">25</text>
+</g>
+<g class="message" data-from="Market" data-to="Chart" data-label="Класифікація: BAD_BE / GOOD_BE / STOP_HUNT / VALID_STOP" data-line-style="dashed" data-arrow-head="filled" data-self="false" data-step="26">
+  <line x1="1717.0965" y1="1260.45" x2="418.2765" y2="1260.45" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <rect x="891.1865" y="1242.3" width="353" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="1067.6865" y="1250.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Класифікація: BAD_BE / GOOD_BE / STOP_HUNT / VALID_STOP</text>
+  <circle class="sequence-number" cx="1717.0965" cy="1260.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="1717.0965" y="1260.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">26</text>
+</g>
+<g class="message" data-from="Chart" data-to="API" data-label="POST /api/sandbox/save-execution-audit" data-line-style="solid" data-arrow-head="filled" data-self="false" data-step="27">
+  <line x1="418.2765" y1="1300.45" x2="1245.2485000000001" y2="1300.45" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="721.2625" y="1282.3" width="221" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="831.7625" y="1290.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">POST /api/sandbox/save-execution-audit</text>
+  <circle class="sequence-number" cx="418.2765" cy="1300.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="418.2765" y="1300.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">27</text>
+</g>
+<g class="message" data-from="API" data-to="DB" data-label="Кешування результату аудиту в Execution.post_exit_audit_json" data-line-style="solid" data-arrow-head="filled" data-self="false" data-step="28">
+  <line x1="1245.2485000000001" y1="1340.45" x2="2292.746" y2="1340.45" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="1594.9972500000001" y="1322.3" width="348" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="1768.9972500000001" y="1330.45" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Кешування результату аудиту в Execution.post_exit_audit_json</text>
+  <circle class="sequence-number" cx="1245.2485000000001" cy="1340.45" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="1245.2485000000001" y="1340.45" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">28</text>
+</g>
+<g class="actor" data-id="Trader" data-label="Trader (User)" data-type="actor">
+  <g transform="translate(70.10050000000001,32) scale(1.5)">
+    <path d="M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" fill="none" stroke="var(--_line)" stroke-width="0.6666666666666666" />
+    <path d="M15 10C15 11.6569 13.6569 13 12 13C10.3431 13 9 11.6569 9 10C9 8.34315 10.3431 7 12 7C13.6569 7 15 8.34315 15 10Z" fill="none" stroke="var(--_line)" stroke-width="0.6666666666666666" />
+    <path d="M5.62842 18.3563C7.08963 17.0398 9.39997 16 12 16C14.6 16 16.9104 17.0398 18.3716 18.3563" fill="none" stroke="var(--_line)" stroke-width="0.6666666666666666" />
+  </g>
+  <text x="88.10050000000001" y="84" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">Trader (User)</text>
+</g>
+<g class="actor" data-id="Chart" data-label="ExecutionMiniChart (TradingView)" data-type="participant">
+  <rect x="300.5255" y="30" width="235.50199999999995" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="418.2765" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">ExecutionMiniChart (TradingView)</text>
+</g>
+<g class="actor" data-id="Editor" data-label="TradeEditor + DraftAutosave" data-type="participant">
+  <rect x="777.0895000000002" y="30" width="202.898" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="878.5385000000001" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">TradeEditor + DraftAutosave</text>
+</g>
+<g class="actor" data-id="API" data-label="FastAPI Backend" data-type="participant">
+  <rect x="1176.7740000000001" y="30" width="136.949" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="1245.2485000000001" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">FastAPI Backend</text>
+</g>
+<g class="actor" data-id="Market" data-label="MarketDataService" data-type="participant">
+  <rect x="1641.9530000000002" y="30" width="150.287" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="1717.0965" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">MarketDataService</text>
+</g>
+<g class="actor" data-id="Providers" data-label="Yahoo / Binance API" data-type="participant">
+  <rect x="1960.6255" y="30" width="152.51" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="2036.8805000000002" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">Yahoo / Binance API</text>
+</g>
+<g class="actor" data-id="DB" data-label="SQLite (trading_v2.db &amp; market_cache.db)" data-type="participant">
+  <rect x="2153.1355000000003" y="30" width="279.22099999999995" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="2292.746" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">SQLite (trading_v2.db &amp; market_cache.db)</text>
+</g>
+</svg>

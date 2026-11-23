@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1671.9609999999993 805" width="1671.9609999999993" height="805" style="--bg:#18181B;--fg:#F4F4F5;--line:#71717A;--muted:#A1A1AA;--surface:#27272A;--border:#3F3F46;background:var(--bg)">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap');
+  text { font-family: 'Inter', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<g class="subgraph" data-id="UI" data-label="Presentation Layer (Dual UI)">
+  <rect x="582.5274166666663" y="40" width="608.507" height="113.80000000000001" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="582.5274166666663" y="40" width="608.507" height="28" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="594.5274166666663" y="54" font-size="12" font-weight="600" fill="var(--_text-sec)" dy="4.199999999999999">Presentation Layer (Dual UI)</text>
+</g>
+<g class="subgraph" data-id="CORE" data-label="Core &amp; Plugin Layer (core + modules)">
+  <rect x="566.3967499999997" y="213.8" width="637.0915" height="215.60000000000002" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="566.3967499999997" y="213.8" width="637.0915" height="28" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="578.3967499999997" y="227.8" font-size="12" font-weight="600" fill="var(--_text-sec)" dy="4.199999999999999">Core &amp; Plugin Layer (core + modules)</text>
+</g>
+<g class="subgraph" data-id="SERVICES" data-label="Domain Processing Services">
+  <rect x="40" y="483.40000000000003" width="1591.9609999999993" height="113.80000000000001" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="40" y="483.40000000000003" width="1591.9609999999993" height="28" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="52" y="497.40000000000003" font-size="12" font-weight="600" fill="var(--_text-sec)" dy="4.199999999999999">Domain Processing Services</text>
+</g>
+<g class="subgraph" data-id="STORAGE" data-label="Persistence &amp; Cache Layer (project_store.py)">
+  <rect x="491.1572499999998" y="651.2" width="687.0529999999998" height="113.80000000000001" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="491.1572499999998" y="651.2" width="687.0529999999998" height="28" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="503.1572499999998" y="665.2" font-size="12" font-weight="600" fill="var(--_text-sec)" dy="4.199999999999999">Persistence &amp; Cache Layer (project_store.py)</text>
+</g>
+<polyline class="edge" data-from="QT" data-to="TASK" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="769.5549166666663,137.8 769.5549166666663,197.8 707.8527499999997,197.8 707.8527499999997,257.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="QT" data-to="REG" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="769.5549166666663,137.8 769.5549166666663,197.8 1022.7032499999997,197.8 1022.7032499999997,257.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="WEB" data-to="REG" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="1071.8084166666663,137.8 1071.8084166666663,195.8 1076.5014166666663,195.8 1076.5014166666665,257.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="TASK" data-to="SERVICES" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="707.8527499999997,311.6 707.8527499999997,471.40000000000003 570.6536666666665,471.40000000000003 570.6536666666665,483.40000000000003" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="REG" data-to="SERVICES" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="968.905083333333,311.6 968.905083333333,323.6 964.1082499999997,323.6 964.1082499999997,471.40000000000003 1101.307333333333,471.40000000000003 1101.307333333333,483.40000000000003" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="SERVICES" data-to="CAT" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="570.6536666666665,597.2 570.6536666666665,633.2 665.2172499999997,633.2 665.2172499999997,695.2" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="SERVICES" data-to="CACHE" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="1101.307333333333,597.2 1101.307333333333,633.2 1006.7437499999996,633.2 1006.7437499999996,695.2" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="REG" data-to="EXT" data-style="dotted" data-arrow-start="false" data-arrow-end="true" points="1076.5014166666663,311.6 1076.5014166666663,323.6 1081.2982499999996,323.6 1081.2982499999996,359.6" fill="none" stroke="var(--_line)" stroke-width="1" stroke-dasharray="4 4" marker-end="url(#arrowhead)" />
+<g class="node" data-id="QT" data-label="PySide6 Desktop App (desktop_app)
+StudioMainWindow · QMediaPlayer · QThreadPool" data-shape="rectangle">
+  <rect x="598.5274166666663" y="84" width="342.05499999999995" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="769.5549166666663" y="110.9" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="769.5549166666663" dy="-3.9000000000000012">PySide6 Desktop App (desktop_app)</tspan><tspan x="769.5549166666663" dy="16.900000000000002">StudioMainWindow · QMediaPlayer · QThreadPool</tspan></text>
+</g>
+<g class="node" data-id="WEB" data-label="Streamlit Web UI (app.py + ui)
+4-section Studio · AppTest" data-shape="rectangle">
+  <rect x="968.5824166666663" y="84" width="206.452" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1071.8084166666663" y="110.9" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="1071.8084166666663" dy="-3.9000000000000012">Streamlit Web UI (app.py + ui)</tspan><tspan x="1071.8084166666663" dy="16.900000000000002">4-section Studio · AppTest</tspan></text>
+</g>
+<g class="node" data-id="REG" data-label="ModuleRegistry (core/registry.py)
+ModuleSpec · StoryPlanner · AudioTrackSpec" data-shape="rectangle">
+  <rect x="861.3087499999997" y="257.8" width="322.789" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1022.7032499999997" y="284.7" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="1022.7032499999997" dy="-3.9000000000000012">ModuleRegistry (core/registry.py)</tspan><tspan x="1022.7032499999997" dy="16.900000000000002">ModuleSpec · StoryPlanner · AudioTrackSpec</tspan></text>
+</g>
+<g class="node" data-id="TASK" data-label="TaskRunner (core/task_runner.py)
+Async ThreadPool Execution" data-shape="rectangle">
+  <rect x="582.3967499999997" y="257.8" width="250.91199999999998" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="707.8527499999997" y="284.7" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="707.8527499999997" dy="-3.9000000000000012">TaskRunner (core/task_runner.py)</tspan><tspan x="707.8527499999997" dy="16.900000000000002">Async ThreadPool Execution</tspan></text>
+</g>
+<g class="node" data-id="EXT" data-label="Extension Slots (modules)
+story_composer · voiceover" data-shape="rectangle">
+  <rect x="975.1082499999997" y="359.6" width="212.38" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1081.2982499999996" y="386.5" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="1081.2982499999996" dy="-3.9000000000000012">Extension Slots (modules)</tspan><tspan x="1081.2982499999996" dy="16.900000000000002">story_composer · voiceover</tspan></text>
+</g>
+<g class="node" data-id="ASR" data-label="Transcription Service (studio.py)
+faster-whisper CPU/int8 + FFmpeg Audio Filter" data-shape="rectangle">
+  <rect x="380.8539999999999" y="527.4000000000001" width="310.9329999999999" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="536.3204999999998" y="554.3000000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="536.3204999999998" dy="-3.9000000000000012">Transcription Service (studio.py)</tspan><tspan x="536.3204999999998" dy="16.900000000000002">faster-whisper CPU/int8 + FFmpeg Audio Filter</tspan></text>
+</g>
+<g class="node" data-id="LLM" data-label="Story Planning Service (studio.py)
+Gemini API v1beta + Plan Validator" data-shape="rectangle">
+  <rect x="719.7869999999998" y="527.4000000000001" width="241.27899999999994" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="840.4264999999998" y="554.3000000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="840.4264999999998" dy="-3.9000000000000012">Story Planning Service (studio.py)</tspan><tspan x="840.4264999999998" dy="16.900000000000002">Gemini API v1beta + Plan Validator</tspan></text>
+</g>
+<g class="node" data-id="REF" data-label="Smart Reframing Service (reframing.py)
+PySceneDetect + OpenCV Haar/HOG/MOG2" data-shape="rectangle">
+  <rect x="56" y="527.4000000000001" width="296.854" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="204.427" y="554.3000000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="204.427" dy="-3.9000000000000012">Smart Reframing Service (reframing.py)</tspan><tspan x="204.427" dy="16.900000000000002">PySceneDetect + OpenCV Haar/HOG/MOG2</tspan></text>
+</g>
+<g class="node" data-id="OCR" data-label="Text Cleanup Service (text_cleanup.py)
+RapidOCR + Cut/Freeze Timeline Remap" data-shape="rectangle">
+  <rect x="989.0659999999998" y="527.4000000000001" width="275.3649999999999" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1126.7484999999997" y="554.3000000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="1126.7484999999997" dy="-3.9000000000000012">Text Cleanup Service (text_cleanup.py)</tspan><tspan x="1126.7484999999997" dy="16.900000000000002">RapidOCR + Cut/Freeze Timeline Remap</tspan></text>
+</g>
+<g class="node" data-id="SUB" data-label="Subtitle Service (subtitles.py + subtitle_editor.py)
+Final-Audio Word Alignment + ASS/libass" data-shape="rectangle">
+  <rect x="1292.4309999999996" y="527.4000000000001" width="323.52999999999986" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1454.1959999999995" y="554.3000000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="1454.1959999999995" dy="-3.9000000000000012">Subtitle Service (subtitles.py + subtitle_editor.py)</tspan><tspan x="1454.1959999999995" dy="16.900000000000002">Final-Audio Word Alignment + ASS/libass</tspan></text>
+</g>
+<g class="node" data-id="CAT" data-label="Project Catalog
+projects/UUID/project.json + .bak (atomic fsync)" data-shape="rectangle">
+  <rect x="507.1572499999998" y="695.2" width="316.1199999999999" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="665.2172499999997" y="722.1" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="665.2172499999997" dy="-3.9000000000000012">Project Catalog</tspan><tspan x="665.2172499999997" dy="16.900000000000002">projects/UUID/project.json + .bak (atomic fsync)</tspan></text>
+</g>
+<g class="node" data-id="CACHE" data-label="Content-Addressed Cache
+work/SHA256 (WAV, JSON, MP4, Diagnostics)" data-shape="rectangle">
+  <rect x="851.2772499999996" y="695.2" width="310.9329999999999" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1006.7437499999996" y="722.1" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="1006.7437499999996" dy="-3.9000000000000012">Content-Addressed Cache</tspan><tspan x="1006.7437499999996" dy="16.900000000000002">work/SHA256 (WAV, JSON, MP4, Diagnostics)</tspan></text>
+</g>
+</svg>

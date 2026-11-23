@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Obsidian Cybernetics Surface Palette */
+  --color-obsidian-950: #0a0e17;
+  --color-obsidian-900: #0f131c;
+  --color-obsidian-850: #181b25;
+  --color-obsidian-800: #1c1f29;
+  --color-obsidian-750: #262a34;
+
+  /* Cybernetic Signal Accents */
+  --color-cyber-indigo: #8083ff;
+  --color-cyber-indigo-light: #c0c1ff;
+  --color-cyber-indigo-deep: #494bd6;
+  --color-cyber-cyan: #4cd7f6;
+  --color-cyber-cyan-deep: #03b5d3;
+  --color-cyber-emerald: #4edea3;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html,
+  body {
+    overflow-x: clip;
+    max-width: 100%;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-obsidian-950);
+    color: #dfe2ef;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+  }
+}
+
+/* Hide native scrollbar on horizontal carousels while preserving scroll/touch */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Obsidian Cybernetics micro-dot telemetry grid */
+.bg-obsidian-grid {
+  background-image: radial-gradient(rgba(192, 193, 255, 0.08) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Glass surface utilities */
+.glass-panel {
+  background: rgba(24, 27, 37, 0.78);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(192, 193, 255, 0.1);
+}
+
+.glass-card-elevated {
+  background: rgba(28, 31, 41, 0.86);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(192, 193, 255, 0.12);
+}
+
+/* Seamless pause-on-hover infrastructure ticker */
+@keyframes infra-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-infra-marquee {
+  display: flex;
+  width: max-content;
+  animation: infra-marquee 30s linear infinite;
+}
+
+.group:hover .animate-infra-marquee {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-infra-marquee {
+    animation: none;
+  }
+}
+
+/* Animated dashed data-flow pulse for SVG DAG workflow edges */
+@keyframes dag-flow {
+  from {
+    stroke-dashoffset: 28;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-dag-flow {
+  stroke-dasharray: 5 9;
+  animation: dag-flow 1.35s linear infinite;
+}
+
+.animate-dag-flow-slow {
+  stroke-dasharray: 4 10;
+  animation: dag-flow 2.2s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-dag-flow,
+  .animate-dag-flow-slow {
+    animation: none;
+  }
+}

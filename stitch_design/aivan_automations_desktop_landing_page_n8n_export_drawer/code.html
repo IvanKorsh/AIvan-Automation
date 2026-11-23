@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><title>AIvan Automations | Enterprise Autonomous Infrastructure</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "secondary": "#4cd7f6", "background": "#0f131c", "secondary-container": "#03b5d3", "outline": "#908fa0", "secondary-fixed-dim": "#4cd7f6", "primary-container": "#8083ff", "surface-container-highest": "#31353f", "surface": "#0f131c", "surface-container": "#1c1f29", "on-primary-fixed": "#07006c", "error-container": "#93000a", "inverse-on-surface": "#2c303a", "error": "#ffb4ab", "secondary-fixed": "#acedff", "on-surface": "#dfe2ef", "on-primary-fixed-variant": "#2f2ebe", "on-tertiary-fixed": "#002113", "tertiary-fixed": "#6ffbbe", "inverse-primary": "#494bd6", "surface-dim": "#0f131c", "surface-variant": "#31353f", "on-error": "#690005", "surface-tint": "#c0c1ff", "on-secondary-fixed": "#001f26", "surface-container-low": "#181b25", "primary": "#c0c1ff", "on-error-container": "#ffdad6", "on-tertiary": "#003824", "on-primary-container": "#0d0096", "primary-fixed-dim": "#c0c1ff", "inverse-surface": "#dfe2ef", "on-secondary-container": "#00424e", "on-secondary": "#003640", "on-secondary-fixed-variant": "#004e5c", "on-tertiary-fixed-variant": "#005236", "surface-container-high": "#262a34", "tertiary-fixed-dim": "#4edea3", "surface-bright": "#353943", "on-primary": "#1000a9", "outline-variant": "#464554", "primary-fixed": "#e1e0ff", "on-tertiary-container": "#000703", "on-surface-variant": "#c7c4d7", "on-background": "#dfe2ef", "tertiary-container": "#00885d", "tertiary": "#4edea3", "surface-container-lowest": "#0a0e17" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-xl": "2.5rem", "margin-mobile": "1.25rem", "space-xs": "0.25rem", "gutter": "1.5rem", "space-md": "1rem", "space-2xl": "4rem", "space-3xl": "6rem", "margin": "2rem", "space-sm": "0.5rem", "space-lg": "1.5rem", "gutter-mobile": "1rem" }, "fontFamily": { "display-hero": [ "Plus Jakarta Sans" ], "caption": [ "Inter" ], "body-md": [ "Inter" ], "headline-lg-mobile": [ "Plus Jakarta Sans" ], "headline-md": [ "Plus Jakarta Sans" ], "display-hero-mobile": [ "Plus Jakarta Sans" ], "body-lg": [ "Inter" ], "headline-lg": [ "Plus Jakarta Sans" ], "body-sm": [ "Inter" ], "label-sm": [ "Inter" ], "headline-sm": [ "Plus Jakarta Sans" ], "label-md": [ "Inter" ] }, "fontSize": { "display-hero": [ "56px", { "lineHeight": "64px", "letterSpacing": "-0.03em", "fontWeight": "700" } ], "caption": [ "11px", { "lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "500" } ], "body-md": [ "16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400" } ], "headline-lg-mobile": [ "28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "600" } ], "headline-md": [ "28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "600" } ], "display-hero-mobile": [ "36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" } ], "body-lg": [ "18px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "400" } ], "headline-lg": [ "40px", { "lineHeight": "48px", "letterSpacing": "-0.025em", "fontWeight": "700" } ], "body-sm": [ "14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400" } ], "label-sm": [ "12px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "600" } ], "headline-sm": [ "20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" } ], "label-md": [ "14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" } ] } } } };</script></head><body class="bg-surface-container-lowest text-on-surface font-body-md text-body-md selection:bg-secondary/30 selection:text-secondary antialiased"><header class="fixed top-0 left-0 w-full z-50 bg-surface-container-lowest/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.5)]"><div class="h-20 max-w-[1280px] mx-auto px-margin flex items-center justify-between"><div class="flex items-center gap-space-sm"><div class="w-9 h-9 rounded-lg bg-surface-container-high flex items-center justify-center shadow-[0_0_15px_rgba(76,215,246,0.15)]"><span class="material-symbols-outlined text-secondary text-[22px]">memory</span></div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-on-surface tracking-tight leading-none">AIvan</span><span class="font-caption text-caption text-secondary tracking-widest uppercase mt-0.5">Automations</span></div></div><nav class="hidden md:flex items-center gap-space-xs p-1.5 rounded-full bg-surface-container/60" data-active-classes="text-on-surface bg-surface-container-high rounded-full"><a class="px-space-md py-2 font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/50 rounded-full transition-colors" data-path="case-studies" href="#">Case Studies</a><a class="px-space-md py-2 font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/50 rounded-full transition-colors" data-path="interactive-builder" href="#">Interactive Builder</a><a class="px-space-md py-2 font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/50 rounded-full transition-colors" data-path="247-sla" href="#">24/7 SLA</a><a class="px-space-md py-2 font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/50 rounded-full transition-colors" data-path="free-audit" href="#">Free Audit</a></nav><div class="flex items-center gap-space-md"><a class="inline-flex items-center gap-space-xs px-space-lg py-2.5 rounded-xl bg-primary-container text-on-primary font-label-md text-label-md shadow-[0_0_24px_rgba(128,131,255,0.4)] hover:bg-primary transition-all duration-300" data-path="free-audit" href="#"><span>Get Free Audit</span><span class="material-symbols-outlined text-[18px]">arrow_forward</span></a><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-20 bg-surface-container-lowest min-h-screen"><div class="flex flex-col w-full">
+<!-- Top Ambient Glow Accents -->
+<div class="relative w-full overflow-hidden">
+<div class="absolute top-0 left-1/4 w-[600px] h-[350px] bg-primary/10 rounded-full blur-[120px] pointer-events-none"></div>
+<div class="absolute top-40 right-10 w-[450px] h-[300px] bg-secondary/10 rounded-full blur-[100px] pointer-events-none"></div>
+<!-- 1. HERO SECTION (Split 2-Column Desktop Grid) -->
+<section class="max-w-[1280px] mx-auto px-margin pt-space-xl pb-space-3xl relative z-10">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-start">
+<!-- Left Column: Copy, CTAs, Trust Metrics -->
+<div class="lg:col-span-5 flex flex-col justify-center pt-space-xs">
+<!-- Status Eyebrow Badge -->
+<div class="inline-flex items-center gap-space-xs px-space-md py-1.5 rounded-full bg-surface-container-high/80 border-none w-fit mb-space-lg shadow-sm">
+<span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
+<span class="font-caption text-caption text-secondary uppercase tracking-widest font-semibold">Custom AI &amp; Workflow Studio for Service Businesses</span>
+</div>
+<!-- Main Hero Headline -->
+<h1 class="font-display-hero text-display-hero text-on-surface mb-space-md tracking-tight">
+            Stop Lead Leakage. <br/>
+<span class="text-transparent bg-clip-text bg-gradient-to-r from-secondary via-primary to-secondary-fixed">
+              Cut 15+ Hours
+            </span> of Busywork Every Week.
+          </h1>
+<!-- Value Subheadline -->
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-space-xl leading-relaxed">
+            We engineer bespoke AI agents and backend pipelines that reply to leads in under 5 seconds, auto-book qualified consultations, and keep your CRM synchronized 24/7. Production-grade deployment in days, not months.
+          </p>
+<!-- Action Buttons Group -->
+<div class="flex flex-wrap items-center gap-space-md mb-space-2xl">
+<a class="inline-flex items-center justify-center gap-space-sm px-space-lg py-3.5 rounded-xl bg-gradient-to-r from-primary-container to-inverse-primary text-on-surface font-label-md text-label-md shadow-[0_0_24px_rgba(128,131,255,0.4)] hover:brightness-110 active:scale-95 transition-all" href="#audit-section">
+<span>Get a Free 2-Min Workflow Audit</span>
+<span class="material-symbols-outlined text-[18px]">bolt</span>
+</a>
+<a class="inline-flex items-center justify-center gap-space-xs px-space-lg py-3.5 rounded-xl bg-surface-container-high/70 text-on-surface hover:text-secondary hover:bg-surface-container-high font-label-md text-label-md transition-all shadow-sm" href="#builder-anchor" onclick="triggerWorkflowSimulation()">
+<span class="material-symbols-outlined text-secondary text-[18px]">play_circle</span>
+<span>Test Live Builder</span>
+</a>
+</div>
+<!-- KPI Metric Chips Strip -->
+<div class="grid grid-cols-3 gap-space-sm p-space-md rounded-2xl bg-surface-container-low/70 backdrop-blur-md shadow-md mb-space-lg">
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-secondary tracking-tight font-bold">&lt; 5s</span>
+<span class="font-caption text-caption text-on-surface-variant uppercase tracking-wider">Lead Response</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-primary tracking-tight font-bold">15+ hrs</span>
+<span class="font-caption text-caption text-on-surface-variant uppercase tracking-wider">Saved / Week</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-tertiary tracking-tight font-bold">+40%</span>
+<span class="font-caption text-caption text-on-surface-variant uppercase tracking-wider">Booking Lift</span>
+</div>
+</div>
+<!-- Toolchain Badges -->
+<div class="flex flex-col gap-1.5">
+<span class="font-caption text-caption text-outline uppercase tracking-widest">Built On Production Infrastructure</span>
+<div class="flex flex-wrap items-center gap-space-xs text-on-surface-variant font-label-sm text-label-sm">
+<span class="px-2.5 py-1 rounded bg-surface-container-high text-on-surface">n8n Orchestrator</span>
+<span class="px-2.5 py-1 rounded bg-surface-container-high text-on-surface">Make Enterprise</span>
+<span class="px-2.5 py-1 rounded bg-surface-container-high text-on-surface">Claude 3.5 &amp; OpenAI</span>
+<span class="px-2.5 py-1 rounded bg-surface-container-high text-on-surface">Meta Cloud API</span>
+</div>
+</div>
+</div>
+<!-- Right Column: Interactive Visual Workflow Builder -->
+<div class="lg:col-span-7 flex flex-col" id="builder-anchor">
+<div class="w-full rounded-2xl bg-surface-container/90 backdrop-blur-2xl shadow-[0_20px_60px_-15px_rgba(0,0,0,0.8)] overflow-hidden">
+<!-- Canvas Header Bar with Controls -->
+<div class="px-space-lg py-space-md bg-surface-container-high/90 flex flex-wrap items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<div class="flex items-center gap-1.5">
+<span class="w-3 h-3 rounded-full bg-error/70"></span>
+<span class="w-3 h-3 rounded-full bg-secondary/50"></span>
+<span class="w-3 h-3 rounded-full bg-tertiary/70"></span>
+</div>
+<div class="h-4 w-px bg-outline-variant/40 mx-1"></div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Pipeline: Lead Qualifier &amp; Auto-Booker</span>
+<span class="px-2 py-0.5 rounded-full bg-tertiary-container/30 text-tertiary font-caption text-caption font-semibold" id="canvas-status-badge">● ACTIVE</span>
+</div>
+<span class="font-caption text-caption text-outline">Runtime Engine: Node-Cluster v2.4 • Webhook Trigger</span>
+</div>
+</div>
+<!-- Run Simulation Button -->
+<button class="inline-flex items-center gap-1.5 px-space-md py-1.5 rounded-lg bg-secondary text-on-secondary font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all shadow-[0_0_15px_rgba(76,215,246,0.35)]" id="run-simulation-btn" onclick="triggerWorkflowSimulation()">
+<span class="material-symbols-outlined text-[16px]">play_arrow</span>
+<span class="font-bold">Test Workflow Flow</span>
+</button>
+</div>
+<!-- Scenario Selection Pills -->
+<div class="px-space-lg py-2.5 bg-surface-container-low/95 flex flex-wrap items-center justify-between gap-2">
+<span class="font-caption text-caption text-outline uppercase tracking-wider">Select Scenario:</span>
+<div class="flex flex-wrap items-center gap-1.5" id="scenario-selector">
+<button class="scenario-tab px-3 py-1 rounded-md text-on-surface bg-surface-container-high font-label-sm text-label-sm font-semibold transition-all" id="scenario-btn-high-ticket" onclick="setScenario('high-ticket')">
+                  Scenario A: $5K+ VIP Lead
+                </button>
+<button class="scenario-tab px-3 py-1 rounded-md text-on-surface-variant hover:text-on-surface bg-surface-container font-label-sm text-label-sm transition-all" id="scenario-btn-after-hours" onclick="setScenario('after-hours')">
+                  Scenario B: 2 AM After-Hours
+                </button>
+<button class="scenario-tab px-3 py-1 rounded-md text-on-surface-variant hover:text-on-surface bg-surface-container font-label-sm text-label-sm transition-all" id="scenario-btn-no-show" onclick="setScenario('no-show')">
+                  Scenario C: No-Show Recovery
+                </button>
+</div>
+</div>
+<!-- Visual Graph Canvas -->
+<div class="relative p-space-lg min-h-[380px] bg-surface-container-lowest/80 overflow-hidden flex flex-col justify-between">
+<!-- Subtle Telemetry Grid Canvas Backdrop -->
+<div class="absolute inset-0 opacity-[0.06] bg-[radial-gradient(#c0c1ff_1px,transparent_1px)] [background-size:16px_16px] pointer-events-none"></div>
+<!-- Nodes Visual Layout (Tree Topology) -->
+<div class="relative z-10 flex flex-col gap-space-lg">
+<!-- Row 1: Trigger & LLM Agent Nodes -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<!-- Node 1: Inbound Webhook -->
+<div class="workflow-node relative p-space-md rounded-xl bg-surface-container/90 shadow-md transition-all duration-300" id="node-1">
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-lg bg-secondary/15 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary text-[16px]">bolt</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface font-semibold">1. Inbound DM Trigger</span>
+</div>
+<span class="font-caption text-caption px-1.5 py-0.5 rounded bg-surface-container-high text-secondary">IG / WhatsApp</span>
+</div>
+<div class="font-caption text-caption font-mono text-on-surface-variant bg-surface-container-lowest/70 p-2 rounded-lg truncate" id="node-1-payload">
+                      Payload: "@sarah_arch: Looking to revamp operations"
+                    </div>
+<!-- Wire Anchor Out -->
+<div class="absolute -bottom-2 left-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-secondary ring-4 ring-surface-container"></div>
+</div>
+<!-- Node 2: AI Agent Classifier -->
+<div class="workflow-node relative p-space-md rounded-xl bg-surface-container/90 shadow-md transition-all duration-300" id="node-2">
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-lg bg-primary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-[16px]">psychology</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface font-semibold">2. Autonomous Evaluator</span>
+</div>
+<span class="font-caption text-caption px-1.5 py-0.5 rounded bg-primary-container/20 text-primary">Claude 3.5</span>
+</div>
+<div class="font-caption text-caption font-mono text-tertiary bg-surface-container-lowest/70 p-2 rounded-lg flex items-center justify-between" id="node-2-payload">
+<span>Intent: Purchase Ready</span>
+<span class="font-bold">Budget: $5K - $12K</span>
+</div>
+<div class="absolute -bottom-2 left-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-primary ring-4 ring-surface-container"></div>
+</div>
+</div>
+<!-- Connector Cable SVG Layer (Desktop) -->
+<div class="w-full flex items-center justify-center -my-2 pointer-events-none">
+<svg class="w-full h-8 overflow-visible" fill="none" viewbox="0 0 500 32">
+<path class="text-outline-variant/40" d="M 125 0 V 16 H 375 V 32" stroke="currentColor" stroke-dasharray="4 4" stroke-width="2"></path>
+<circle class="opacity-0 transition-opacity duration-200" cx="125" cy="0" fill="#4cd7f6" id="signal-dot-1" r="4"></circle>
+</svg>
+</div>
+<!-- Row 2: Logic Branch & Dispatch -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-sm">
+<!-- Node 3: Routing Logic -->
+<div class="workflow-node p-space-md rounded-xl bg-surface-container/90 shadow-md transition-all duration-300" id="node-3">
+<div class="flex items-center gap-2 mb-1.5">
+<div class="w-6 h-6 rounded-md bg-secondary/15 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary text-[14px]">alt_route</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface font-semibold">3. Intent Router</span>
+</div>
+<p class="font-caption text-caption text-on-surface-variant font-mono" id="node-3-payload">
+                      Rule: Score &gt; 80 → Auto-Calendar
+                    </p>
+</div>
+<!-- Node 4: Calendar Dispatch -->
+<div class="workflow-node p-space-md rounded-xl bg-surface-container/90 shadow-md transition-all duration-300" id="node-4">
+<div class="flex items-center gap-2 mb-1.5">
+<div class="w-6 h-6 rounded-md bg-tertiary/15 flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary text-[14px]">calendar_month</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface font-semibold">4. Auto-Book Link</span>
+</div>
+<p class="font-caption text-caption text-tertiary font-mono" id="node-4-payload">
+                      Cal.com slot generated &amp; texted &lt; 3.8s
+                    </p>
+</div>
+<!-- Node 5: CRM & Ops Push -->
+<div class="workflow-node p-space-md rounded-xl bg-surface-container/90 shadow-md transition-all duration-300" id="node-5">
+<div class="flex items-center gap-2 mb-1.5">
+<div class="w-6 h-6 rounded-md bg-primary-container/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-[14px]">sync_saved_locally</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface font-semibold">5. Sync &amp; Dispatch</span>
+</div>
+<p class="font-caption text-caption text-on-surface-variant font-mono" id="node-5-payload">
+                      HubSpot Deal created + Telegram Ops ping
+                    </p>
+</div>
+</div>
+</div>
+<!-- Animated Data Pulse Particle -->
+<div class="w-full bg-surface-container-high h-1 rounded-full overflow-hidden mt-space-md relative" id="pipeline-pulse-bar">
+<div class="h-full w-0 bg-gradient-to-r from-secondary via-primary to-tertiary transition-all duration-500 ease-out" id="pulse-indicator"></div>
+</div>
+</div>
+<!-- Live Execution Terminal Drawer -->
+<div class="bg-surface-container-lowest px-space-lg py-space-sm flex flex-col gap-1 font-mono text-caption">
+<div class="flex items-center justify-between text-outline">
+<span class="uppercase font-semibold tracking-wider flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> Live Telemetry Terminal
+                </span>
+<span class="text-secondary" id="terminal-latency">Execution: 0.00s</span>
+</div>
+<div class="text-on-surface-variant space-y-0.5 max-h-20 overflow-y-auto" id="terminal-output">
+<div>[00:00:00.012] <span class="text-secondary">Webhook Inbound:</span> Listening for Instagram &amp; WhatsApp Meta API payloads...</div>
+<div>[00:00:00.034] <span class="text-tertiary">Engine Ready:</span> All worker queues healthy. Standby for test run.</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- 2. PORTFOLIO CASE STUDIES SECTION (Horizontal Scrollable Carousel) -->
+<section class="w-full py-space-3xl bg-surface-container-lowest/50 relative overflow-hidden">
+<div class="max-w-[1280px] mx-auto px-margin">
+<!-- Section Header with Arrows -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md mb-space-xl">
+<div class="flex flex-col gap-space-xs">
+<div class="inline-flex items-center gap-2">
+<span class="font-caption text-caption text-secondary uppercase tracking-widest font-semibold">PROVEN ARCHITECTURES</span>
+<span class="h-px w-8 bg-secondary/40"></span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">
+            Battle-Tested Workflows That Drive Revenue
+          </h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">
+            Explore actual production automation pipelines engineered for 7-figure service brands, clinics, and technical agencies.
+          </p>
+</div>
+<!-- Carousel Nav Controls -->
+<div class="flex items-center gap-space-xs">
+<button class="w-10 h-10 rounded-xl bg-surface-container-high text-on-surface hover:bg-surface-bright active:scale-95 flex items-center justify-center transition-all shadow-sm" onclick="scrollCarousel(-1)">
+<span class="material-symbols-outlined text-[20px]">chevron_left</span>
+</button>
+<button class="w-10 h-10 rounded-xl bg-surface-container-high text-on-surface hover:bg-surface-bright active:scale-95 flex items-center justify-center transition-all shadow-sm" onclick="scrollCarousel(1)">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Carousel Container (4 Cards, 4th Peeks Out on Desktop) -->
+<div class="flex gap-space-lg overflow-x-auto pb-space-lg snap-x snap-mandatory scroll-smooth no-scrollbar" id="cases-carousel" style="scrollbar-width: none;">
+<!-- Card 1 -->
+<div class="min-w-[340px] md:min-w-[380px] snap-start rounded-2xl bg-surface-container/80 backdrop-blur-xl p-space-lg flex flex-col justify-between shadow-md hover:bg-surface-container transition-all group">
+<div class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<span class="px-2.5 py-1 rounded bg-secondary/15 text-secondary font-caption text-caption font-semibold">High-Growth Agency</span>
+<span class="font-caption text-caption text-outline">n8n + Claude 3.5</span>
+</div>
+<div class="h-32 rounded-xl bg-surface-container-low overflow-hidden relative p-3 flex flex-col justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[20px]">chat</span>
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">IG &amp; WhatsApp AI Qualifier</span>
+</div>
+<!-- Mini Node Visual Mock -->
+<div class="flex items-center gap-1.5 py-1">
+<div class="px-2 py-0.5 rounded bg-surface-container text-caption text-on-surface-variant font-mono">DM Lead</div>
+<span class="text-outline">→</span>
+<div class="px-2 py-0.5 rounded bg-primary/20 text-caption text-primary font-mono font-bold">AI Intent</div>
+<span class="text-outline">→</span>
+<div class="px-2 py-0.5 rounded bg-tertiary/20 text-caption text-tertiary font-mono">Booking</div>
+</div>
+<span class="font-caption text-caption text-tertiary font-medium">Bottleneck: 4+ hour lead lag eliminated</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-1">5-Sec Social Qualifier</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Engages inbound Instagram DMs and WhatsApp inquiries within 5 seconds, qualifies budget and intent via LLM, and hands off a direct booking link.
+              </p>
+</div>
+</div>
+<div class="mt-space-lg pt-space-md flex items-center justify-between">
+<div>
+<div class="font-headline-sm text-headline-sm text-secondary font-bold">+42%</div>
+<div class="font-caption text-caption text-outline">Lead-to-Call Rate</div>
+</div>
+<button class="inline-flex items-center gap-1 px-space-md py-2 rounded-lg bg-surface-container-high text-on-surface hover:text-secondary font-label-md text-label-md transition-colors" onclick="openCaseModal(1)">
+<span>View Architecture</span>
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+</button>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="min-w-[340px] md:min-w-[380px] snap-start rounded-2xl bg-surface-container/80 backdrop-blur-xl p-space-lg flex flex-col justify-between shadow-md hover:bg-surface-container transition-all group">
+<div class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<span class="px-2.5 py-1 rounded bg-tertiary/15 text-tertiary font-caption text-caption font-semibold">Medical &amp; Aesthetics</span>
+<span class="font-caption text-caption text-outline">Make + Twilio API</span>
+</div>
+<div class="h-32 rounded-xl bg-surface-container-low overflow-hidden relative p-3 flex flex-col justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary text-[20px]">event_available</span>
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">Clinic No-Show Reducer</span>
+</div>
+<div class="flex items-center gap-1.5 py-1">
+<div class="px-2 py-0.5 rounded bg-surface-container text-caption text-on-surface-variant font-mono">EMR Webhook</div>
+<span class="text-outline">→</span>
+<div class="px-2 py-0.5 rounded bg-tertiary/20 text-caption text-tertiary font-mono">2-Way SMS</div>
+<span class="text-outline">→</span>
+<div class="px-2 py-0.5 rounded bg-surface-container text-caption text-on-surface-variant font-mono">Rebook</div>
+</div>
+<span class="font-caption text-caption text-tertiary font-medium">Bottleneck: 26% missed patient appointments</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-1">Autonomous Clinic Recovery</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Dynamic 2-way SMS verification sequence. When patients reschedule, the slot is immediately offered to a warm waitlist queue via webhook.
+              </p>
+</div>
+</div>
+<div class="mt-space-lg pt-space-md flex items-center justify-between">
+<div>
+<div class="font-headline-sm text-headline-sm text-tertiary font-bold">4.1%</div>
+<div class="font-caption text-caption text-outline">Down from 26% No-Show</div>
+</div>
+<button class="inline-flex items-center gap-1 px-space-md py-2 rounded-lg bg-surface-container-high text-on-surface hover:text-secondary font-label-md text-label-md transition-colors" onclick="openCaseModal(2)">
+<span>View Architecture</span>
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+</button>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="min-w-[340px] md:min-w-[380px] snap-start rounded-2xl bg-surface-container/80 backdrop-blur-xl p-space-lg flex flex-col justify-between shadow-md hover:bg-surface-container transition-all group">
+<div class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<span class="px-2.5 py-1 rounded bg-primary/20 text-primary font-caption text-caption font-semibold">B2B Logistics</span>
+<span class="font-caption text-caption text-outline">n8n + Python Agents</span>
+</div>
+<div class="h-32 rounded-xl bg-surface-container-low overflow-hidden relative p-3 flex flex-col justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">manage_search</span>
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">Ops &amp; CSV Auditor</span>
+</div>
+<div class="flex items-center gap-1.5 py-1">
+<div class="px-2 py-0.5 rounded bg-surface-container text-caption text-on-surface-variant font-mono">Nightly Batch</div>
+<span class="text-outline">→</span>
+<div class="px-2 py-0.5 rounded bg-primary/20 text-caption text-primary font-mono">Anomaly OCR</div>
+<span class="text-outline">→</span>
+<div class="px-2 py-0.5 rounded bg-error/20 text-caption text-error font-mono">Slack Alert</div>
+</div>
+<span class="font-caption text-caption text-primary font-medium">Bottleneck: Manual spreadsheet reconciliation</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-1">Autonomous Ops Auditor</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Scrapes disparate vendor bills, runs AI OCR cross-referencing against internal ERP tables, and alerts discrepancies directly to leadership.
+              </p>
+</div>
+</div>
+<div class="mt-space-lg pt-space-md flex items-center justify-between">
+<div>
+<div class="font-headline-sm text-headline-sm text-primary font-bold">18 hrs/wk</div>
+<div class="font-caption text-caption text-outline">Ops Overhead Reclaimed</div>
+</div>
+<button class="inline-flex items-center gap-1 px-space-md py-2 rounded-lg bg-surface-container-high text-on-surface hover:text-secondary font-label-md text-label-md transition-colors" onclick="openCaseModal(3)">
+<span>View Architecture</span>
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+</button>
+</div>
+</div>
+<!-- Card 4 (Peeking Out Right) -->
+<div class="min-w-[340px] md:min-w-[380px] snap-start rounded-2xl bg-surface-container/80 backdrop-blur-xl p-space-lg flex flex-col justify-between shadow-md hover:bg-surface-container transition-all group opacity-85">
+<div class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<span class="px-2.5 py-1 rounded bg-secondary/15 text-secondary font-caption text-caption font-semibold">Consulting &amp; Legal</span>
+<span class="font-caption text-caption text-outline">Make + QuickBooks API</span>
+</div>
+<div class="h-32 rounded-xl bg-surface-container-low overflow-hidden relative p-3 flex flex-col justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[20px]">account_balance_wallet</span>
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">Multi-Channel Sync</span>
+</div>
+<div class="flex items-center gap-1.5 py-1">
+<div class="px-2 py-0.5 rounded bg-surface-container text-caption text-on-surface-variant font-mono">Stripe Webhook</div>
+<span class="text-outline">→</span>
+<div class="px-2 py-0.5 rounded bg-secondary/20 text-caption text-secondary font-mono">Invoice Gen</div>
+<span class="text-outline">→</span>
+<div class="px-2 py-0.5 rounded bg-surface-container text-caption text-on-surface-variant font-mono">HubSpot</div>
+</div>
+<span class="font-caption text-caption text-secondary font-medium">Bottleneck: Delayed accounts receivable invoicing</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-1">CRM &amp; Invoicing Sync</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Eliminates double entry by binding contract signatures to Stripe retainer drafts and automatic HubSpot revenue recognition.
+              </p>
+</div>
+</div>
+<div class="mt-space-lg pt-space-md flex items-center justify-between">
+<div>
+<div class="font-headline-sm text-headline-sm text-on-surface font-bold">100%</div>
+<div class="font-caption text-caption text-outline">Zero Data Discrepancies</div>
+</div>
+<button class="inline-flex items-center gap-1 px-space-md py-2 rounded-lg bg-surface-container-high text-on-surface hover:text-secondary font-label-md text-label-md transition-colors" onclick="openCaseModal(4)">
+<span>View Architecture</span>
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 3. 24/7 MANAGED CARE & LIVE SLA DASHBOARD -->
+<section class="max-w-[1280px] mx-auto px-margin py-space-3xl w-full">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-2xl items-center">
+<!-- Left Column: 3 Pillars -->
+<div class="lg:col-span-6 flex flex-col gap-space-lg">
+<div class="flex flex-col gap-space-xs">
+<div class="inline-flex items-center gap-2">
+<span class="font-caption text-caption text-secondary uppercase tracking-widest font-semibold">MANAGED AI PARTNERSHIP</span>
+<span class="h-px w-6 bg-secondary/40"></span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">
+            We Don't Just Build It and Vanish.
+          </h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            Autonomous infrastructure fails when left unattended. We act as your fractional Chief Automation Officer and 24/7 reliability response crew.
+          </p>
+</div>
+<!-- Pillar 1 -->
+<div class="flex items-start gap-space-md p-space-md rounded-xl bg-surface-container/60 shadow-sm hover:bg-surface-container transition-colors">
+<div class="w-12 h-12 rounded-xl bg-secondary/15 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-secondary text-[24px]">key</span>
+</div>
+<div class="flex flex-col">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-1">You Own 100% of Code &amp; Credentials</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              No proprietary vendor lock-in. Workflows live in your dedicated n8n instances or Make workspaces. Transparent monthly retainer without bloated agency overhead.
+            </p>
+</div>
+</div>
+<!-- Pillar 2 -->
+<div class="flex items-start gap-space-md p-space-md rounded-xl bg-surface-container/60 shadow-sm hover:bg-surface-container transition-colors">
+<div class="w-12 h-12 rounded-xl bg-tertiary/15 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-tertiary text-[24px]">healing</span>
+</div>
+<div class="flex flex-col">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-1">24/7 Auto-Healing &amp; Failure Interception</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Webhook failures, API schema changes, or LLM token caps trigger automatic fallback queues. Critical exceptions ping our emergency engineering on-call instantly.
+            </p>
+</div>
+</div>
+<!-- Pillar 3 -->
+<div class="flex items-start gap-space-md p-space-md rounded-xl bg-surface-container/60 shadow-sm hover:bg-surface-container transition-colors">
+<div class="w-12 h-12 rounded-xl bg-primary/20 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary text-[24px]">tune</span>
+</div>
+<div class="flex flex-col">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-1">Continuous Prompt &amp; System Refinement</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              As your lead volume scales and edge cases surface, we continually test and benchmark prompt temperature, RAG vector recall, and logic pathways.
+            </p>
+</div>
+</div>
+</div>
+<!-- Right Column: Live Telemetry Terminal Card -->
+<div class="lg:col-span-6 flex flex-col">
+<div class="rounded-2xl bg-surface-container/90 backdrop-blur-2xl p-space-lg shadow-[0_20px_60px_-15px_rgba(0,0,0,0.8)]">
+<!-- Terminal Top Bar -->
+<div class="flex items-center justify-between pb-space-md mb-space-md bg-surface-container-high/40 p-3 rounded-xl">
+<div class="flex items-center gap-space-xs">
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary animate-pulse"></span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">Live Fleet Telemetry</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-caption text-caption px-2 py-0.5 rounded bg-tertiary-container/30 text-tertiary font-mono">99.98% SLA UPTIME</span>
+<span class="font-caption text-caption text-outline">Cluster us-east-1</span>
+</div>
+</div>
+<!-- Key Stats Counters -->
+<div class="grid grid-cols-3 gap-space-sm mb-space-md">
+<div class="p-space-sm rounded-xl bg-surface-container-low flex flex-col">
+<span class="font-caption text-caption text-outline uppercase">Avg Latency</span>
+<span class="font-headline-sm text-headline-sm text-secondary font-bold">4.2s</span>
+<span class="font-caption text-caption text-tertiary">98.4% &lt; 5s target</span>
+</div>
+<div class="p-space-sm rounded-xl bg-surface-container-low flex flex-col">
+<span class="font-caption text-caption text-outline uppercase">Error Intercept</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">0.00%</span>
+<span class="font-caption text-caption text-outline">Self-healed 12</span>
+</div>
+<div class="p-space-sm rounded-xl bg-surface-container-low flex flex-col">
+<span class="font-caption text-caption text-outline uppercase">Events Today</span>
+<span class="font-headline-sm text-headline-sm text-primary font-bold" id="events-counter">14,820</span>
+<span class="font-caption text-caption text-tertiary">+18% vs yesterday</span>
+</div>
+</div>
+<!-- Health Nodes Grid -->
+<div class="grid grid-cols-2 gap-2 mb-space-md font-mono text-caption">
+<div class="p-2.5 rounded-lg bg-surface-container-lowest/80 flex items-center justify-between">
+<span class="text-on-surface-variant flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span> n8n Production Engine
+              </span>
+<span class="text-tertiary font-bold">HEALTHY</span>
+</div>
+<div class="p-2.5 rounded-lg bg-surface-container-lowest/80 flex items-center justify-between">
+<span class="text-on-surface-variant flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span> Make Inbound Catchers
+              </span>
+<span class="text-tertiary font-bold">ACTIVE</span>
+</div>
+<div class="p-2.5 rounded-lg bg-surface-container-lowest/80 flex items-center justify-between">
+<span class="text-on-surface-variant flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span> Claude / OpenAI APIs
+              </span>
+<span class="text-secondary font-bold">OPTIMAL</span>
+</div>
+<div class="p-2.5 rounded-lg bg-surface-container-lowest/80 flex items-center justify-between">
+<span class="text-on-surface-variant flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span> WhatsApp Cloud Gateway
+              </span>
+<span class="text-tertiary font-bold">SYNCED</span>
+</div>
+</div>
+<!-- Live Event Stream Feed -->
+<div class="flex flex-col gap-1.5 p-space-sm rounded-xl bg-surface-container-lowest font-mono text-caption">
+<span class="font-caption text-caption text-outline uppercase tracking-wider mb-1">Real-time Stream:</span>
+<div class="flex items-center justify-between text-on-surface-variant">
+<span class="truncate"><span class="text-secondary">[15:42:01]</span> Webhook payload dispatched → Pipeline #204</span>
+<span class="text-tertiary text-right shrink-0">200 OK (210ms)</span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant">
+<span class="truncate"><span class="text-primary">[15:42:04]</span> Intent tokenized → Routing Cal.com auto-link</span>
+<span class="text-tertiary text-right shrink-0">Delivered</span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant">
+<span class="truncate"><span class="text-outline">[15:42:05]</span> HubSpot pipeline update • Sarah M. ($8,500)</span>
+<span class="text-tertiary text-right shrink-0">CRM Synced</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 4. FINAL CTA — PERSONALIZED 2-MINUTE WORKFLOW AUDIT -->
+<section class="w-full py-space-3xl relative overflow-hidden bg-surface-container-low/40" id="audit-section">
+<div class="max-w-[1280px] mx-auto px-margin relative z-10">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-2xl items-center">
+<!-- Left: Value Proposition -->
+<div class="lg:col-span-5 flex flex-col">
+<div class="inline-flex items-center gap-2 mb-space-sm">
+<span class="font-caption text-caption text-secondary uppercase tracking-widest font-semibold">NO SALES CALL REQUIRED</span>
+<span class="h-px w-6 bg-secondary/40"></span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight mb-space-md">
+            Get a Custom 2-Minute Video Workflow Audit.
+          </h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-space-lg leading-relaxed">
+            Tell us where your operations bleed time. Within 48 hours, our automation architect records a personalized Loom teardown showing the exact n8n/Make pipeline architecture to solve it.
+          </p>
+<div class="flex flex-col gap-space-sm mb-space-lg">
+<div class="flex items-center gap-space-sm">
+<div class="w-6 h-6 rounded-full bg-tertiary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary text-[16px]">check</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface">Zero pushy sales calls — just actionable systems architecture</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<div class="w-6 h-6 rounded-full bg-tertiary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary text-[16px]">check</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface">Custom diagram of nodes, webhooks, and recommended tool stack</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<div class="w-6 h-6 rounded-full bg-tertiary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary text-[16px]">check</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface">Clear ROI calculation for hours saved vs implementation cost</span>
+</div>
+</div>
+<div class="p-space-md rounded-xl bg-surface-container/60 flex items-center gap-space-md">
+<div class="w-12 h-12 rounded-full bg-surface-container-high flex items-center justify-center font-bold text-secondary font-headline-sm">
+              AI
+            </div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Led by AIvan Technical Leadership</span>
+<span class="font-caption text-caption text-on-surface-variant">Personally reviewed by senior workflow engineers</span>
+</div>
+</div>
+</div>
+<!-- Right: Frictionless Interactive Audit Form Card -->
+<div class="lg:col-span-7 flex flex-col">
+<div class="rounded-2xl bg-surface-container/95 backdrop-blur-2xl p-space-xl shadow-[0_20px_60px_-15px_rgba(0,0,0,0.8)]">
+<div class="flex items-center justify-between mb-space-lg">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Request Your 2-Min Teardown</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Delivered directly to your Telegram or Email inbox.</p>
+</div>
+<span class="px-3 py-1 rounded-full bg-tertiary/15 text-tertiary font-caption text-caption font-semibold">48h Delivery</span>
+</div>
+<form class="flex flex-col gap-space-md" id="audit-form" onsubmit="handleAuditSubmit(event)">
+<!-- Inputs Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<div class="flex flex-col gap-1.5">
+<label class="font-label-sm text-label-sm text-on-surface font-medium">Your Name / Telegram Handle *</label>
+<input class="w-full px-space-md py-3 rounded-xl bg-surface-container-lowest text-on-surface placeholder:text-outline font-body-sm text-body-sm focus:outline-none focus:ring-2 focus:ring-secondary/50 transition-all shadow-inner" placeholder="e.g. Alex (@alex_ops)" required="" type="text"/>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-sm text-label-sm text-on-surface font-medium">Work Email Address *</label>
+<input class="w-full px-space-md py-3 rounded-xl bg-surface-container-lowest text-on-surface placeholder:text-outline font-body-sm text-body-sm focus:outline-none focus:ring-2 focus:ring-secondary/50 transition-all shadow-inner" placeholder="alex@company.com" required="" type="email"/>
+</div>
+</div>
+<!-- Website / Social link -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-sm text-label-sm text-on-surface font-medium">Business Website or Instagram Profile</label>
+<input class="w-full px-space-md py-3 rounded-xl bg-surface-container-lowest text-on-surface placeholder:text-outline font-body-sm text-body-sm focus:outline-none focus:ring-2 focus:ring-secondary/50 transition-all shadow-inner" placeholder="https://agency.com or @agencyhandle" type="text"/>
+</div>
+<!-- Bottleneck Selector Chips -->
+<div class="flex flex-col gap-2">
+<label class="font-label-sm text-label-sm text-on-surface font-medium">Where is your primary operations bottleneck? (Select all that apply)</label>
+<div class="flex flex-wrap gap-2" id="bottleneck-pills">
+<button class="bottleneck-pill px-3.5 py-2 rounded-xl bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm hover:text-on-surface transition-all select-none" onclick="togglePill(this)" type="button">
+                    ⚡ Slow DM / Lead Response
+                  </button>
+<button class="bottleneck-pill px-3.5 py-2 rounded-xl bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm hover:text-on-surface transition-all select-none" onclick="togglePill(this)" type="button">
+                    📅 Manual Booking &amp; Calendar Friction
+                  </button>
+<button class="bottleneck-pill px-3.5 py-2 rounded-xl bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm hover:text-on-surface transition-all select-none" onclick="togglePill(this)" type="button">
+                    🚫 High No-Show Rates
+                  </button>
+<button class="bottleneck-pill px-3.5 py-2 rounded-xl bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm hover:text-on-surface transition-all select-none" onclick="togglePill(this)" type="button">
+                    🔄 CRM / Spreadsheet Data Lag
+                  </button>
+</div>
+</div>
+<!-- Submit Button -->
+<button class="w-full py-4 rounded-xl bg-gradient-to-r from-primary-container via-inverse-primary to-primary-container text-on-surface font-headline-sm text-headline-sm font-bold shadow-[0_0_30px_rgba(128,131,255,0.4)] hover:brightness-110 active:scale-[0.99] transition-all flex items-center justify-center gap-2 mt-2" type="submit">
+<span>Send My Free 2-Min Video Audit</span>
+<span class="material-symbols-outlined text-[20px]">rocket_launch</span>
+</button>
+<div class="hidden p-3 rounded-xl bg-tertiary-container/30 text-tertiary font-label-md text-label-md text-center" id="form-feedback">
+                ✓ Teardown request queued! Our automation architects will record your custom Loom analysis within 48h.
+              </div>
+<!-- Trust Guarantee -->
+<div class="flex items-center justify-center gap-4 text-outline font-caption text-caption pt-1">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">lock</span> 100% Confidential</span>
+<span>•</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">block</span> Zero spam guarantee</span>
+<span>•</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">timer</span> Under 2-minute video</span>
+</div>
+</form>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Interactive Case Study Modal Overlay -->
+<div class="fixed inset-0 z-50 flex items-center justify-center bg-surface-container-lowest/80 backdrop-blur-xl opacity-0 pointer-events-none transition-opacity duration-300 px-margin" id="case-modal">
+<div class="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl bg-surface-container p-space-xl shadow-[0_25px_70px_rgba(0,0,0,0.9)] flex flex-col gap-space-lg">
+<!-- Modal Header -->
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<span class="font-caption text-caption text-secondary uppercase font-bold tracking-widest" id="modal-eyebrow">Case Architecture Breakdown</span>
+<h3 class="font-headline-md text-headline-md text-on-surface" id="modal-title">5-Second Social AI Qualifier</h3>
+</div>
+<button class="w-8 h-8 rounded-lg bg-surface-container-high text-on-surface-variant hover:text-on-surface flex items-center justify-center" onclick="closeCaseModal()">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<!-- Interactive Modal Tabs -->
+<div class="flex flex-wrap items-center gap-1.5 p-1.5 rounded-xl bg-surface-container-low" id="modal-tabs">
+<button class="modal-tab-btn px-3 py-1.5 rounded-lg bg-surface-container-high text-on-surface font-label-sm text-label-sm font-semibold transition-all" data-tab="problem" onclick="switchModalTab('problem')">
+          Problem &amp; Impact
+        </button>
+<button class="modal-tab-btn px-3 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm transition-all" data-tab="flow" onclick="switchModalTab('flow')">
+          Interactive Node Flow
+        </button>
+<button class="modal-tab-btn px-3 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm transition-all" data-tab="webhook" onclick="switchModalTab('webhook')">
+          Live Webhook &amp; JSON
+        </button>
+<button class="modal-tab-btn px-3 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm transition-all flex items-center gap-1.5" data-tab="n8n" onclick="switchModalTab('n8n')">
+<span class="material-symbols-outlined text-[15px] text-secondary">code_blocks</span>
+<span>Raw n8n Export</span>
+</button>
+</div>
+<!-- Tab Panel 1: Problem & Impact -->
+<div class="modal-tab-panel flex flex-col gap-space-md" id="tab-panel-problem">
+<div class="p-space-md rounded-xl bg-surface-container-low">
+<span class="font-caption text-caption text-error uppercase font-bold tracking-wider">The Bottleneck</span>
+<p class="font-body-sm text-body-sm text-on-surface mt-1" id="modal-problem">
+            Manual triage of 60+ daily Instagram direct messages caused 4-6 hour response delays. High-ticket buyers purchased from faster competitors before receiving a response.
+          </p>
+</div>
+<div class="p-space-md rounded-xl bg-surface-container-low">
+<span class="font-caption text-caption text-secondary uppercase font-bold tracking-wider">The Automation Architecture</span>
+<p class="font-body-sm text-body-sm text-on-surface mt-1" id="modal-architecture">
+            Meta Graph Webhook catches direct message → Ingested into n8n webhook runner → Passed to Claude 3.5 Sonnet to score buyer intent and project budget → Auto-delivers Cal.com link → Syncs contact data into HubSpot CRM.
+          </p>
+</div>
+<div class="grid grid-cols-2 gap-space-md">
+<div class="p-space-md rounded-xl bg-surface-container-high/60">
+<span class="font-caption text-caption text-outline uppercase font-semibold">Response Speed</span>
+<div class="font-headline-sm text-headline-sm text-tertiary font-bold" id="modal-stat-1">&lt; 4.8 Seconds</div>
+<span class="font-caption text-caption text-on-surface-variant">Down from 5.2 Hours</span>
+</div>
+<div class="p-space-md rounded-xl bg-surface-container-high/60">
+<span class="font-caption text-caption text-outline uppercase font-semibold">Revenue Outcome</span>
+<div class="font-headline-sm text-headline-sm text-secondary font-bold" id="modal-stat-2">+42% Bookings</div>
+<span class="font-caption text-caption text-on-surface-variant">Measurable 60-day lift</span>
+</div>
+</div>
+</div>
+<!-- Tab Panel 2: Interactive Node Flow -->
+<div class="modal-tab-panel hidden flex-col gap-space-md" id="tab-panel-flow">
+<div class="p-space-md rounded-xl bg-surface-container-lowest/90 relative overflow-hidden">
+<div class="flex items-center justify-between mb-space-md">
+<span class="font-caption text-caption text-secondary uppercase font-bold tracking-wider">Execution Topology</span>
+<span class="font-caption text-caption text-tertiary font-mono" id="modal-flow-latency">Avg Runtime: 1.42s</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-space-sm" id="modal-flow-nodes">
+<!-- Dynamically populated -->
+</div>
+</div>
+</div>
+<!-- Tab Panel 3: Live Webhook & JSON -->
+<div class="modal-tab-panel hidden flex-col gap-space-md" id="tab-panel-webhook">
+<div class="p-space-md rounded-xl bg-surface-container-lowest font-mono text-caption">
+<div class="flex items-center justify-between mb-2 pb-2 border-b border-outline-variant/20">
+<span class="text-secondary font-semibold" id="modal-webhook-endpoint">POST /webhook/v2/ig-qualifier</span>
+<span class="px-2 py-0.5 rounded bg-tertiary-container/30 text-tertiary">200 OK</span>
+</div>
+<pre class="text-on-surface-variant overflow-x-auto max-h-[260px] leading-relaxed" id="modal-webhook-payload"></pre>
+</div>
+</div>
+<!-- Tab Panel 4: Raw n8n Export -->
+<div class="modal-tab-panel hidden flex-col gap-space-sm" id="tab-panel-n8n">
+<div class="flex flex-wrap items-center justify-between gap-2 px-space-md py-2.5 rounded-xl bg-surface-container-low">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span class="font-mono text-caption text-on-surface-variant" id="modal-n8n-filename">aivan_ig_qualifier_v2.json</span>
+</div>
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-secondary/15 text-secondary hover:bg-secondary/25 font-label-sm text-label-sm font-semibold transition-all active:scale-95" id="copy-n8n-btn" onclick="copyN8nJson()">
+<span class="material-symbols-outlined text-[16px]" id="copy-n8n-icon">content_copy</span>
+<span id="copy-n8n-text">Copy n8n JSON</span>
+</button>
+</div>
+<div class="rounded-xl bg-surface-container-lowest p-space-md font-mono text-caption overflow-x-auto max-h-[320px] overflow-y-auto shadow-inner">
+<pre class="leading-relaxed whitespace-pre" id="modal-n8n-json"></pre>
+</div>
+</div>
+<!-- Modal Footer -->
+<div class="flex items-center justify-end gap-space-sm pt-space-xs">
+<button class="px-space-md py-2 rounded-lg bg-surface-container-high text-on-surface font-label-md text-label-md" onclick="closeCaseModal()">Close</button>
+<a class="px-space-md py-2 rounded-lg bg-primary-container text-on-primary font-label-md text-label-md font-semibold" href="#audit-section" onclick="closeCaseModal()">Deploy This For Your Business</a>
+</div>
+</div>
+</div>
+<!-- Interactive JavaScript Module -->
+<script>
+    // Scenario definitions for live visual builder
+    const scenarios = {
+      'high-ticket': {
+        node1: 'Payload: "@sarah_arch: Need system for $20k agency"',
+        node2: 'Intent: Purchase Ready • Budget: $10k - $25k',
+        node3: 'Rule: Score 96/100 -> VIP Calendar Dispatch',
+        node4: 'Executive booking link texted in 3.2s',
+        node5: 'HubSpot Deal Created: $20,000 + Telegram Alert',
+        logs: [
+          '[00:00:00.010] Webhook parsed: Inbound IG DM from @sarah_arch',
+          '[00:00:00.450] Claude 3.5 Sonnet: Evaluated qualification score = 96/100',
+          '[00:00:01.890] Intent Router: Routed to [High Ticket Executive Pipeline]',
+          '[00:00:03.200] Cal.com API: Personalized VIP slot link dispatched',
+          '[00:00:04.100] CRM Engine: HubSpot Deal + Telegram alert broadcast'
+        ]
+      },
+      'after-hours': {
+        node1: 'Payload: "WhatsApp [02:14 AM]: Pricing for clinic package?"',
+        node2: 'Intent: Info Request • Hours: After-Hours Active',
+        node3: 'Rule: Time > 8 PM -> Night Owl AI Concierge',
+        node4: 'Interactive FAQ answer delivered in 4.1s',
+        node5: 'Lead tagged: "Night Inbound" • Morning callback slotted',
+        logs: [
+          '[00:00:00.015] Inbound WhatsApp Cloud API webhook captured at 02:14:12',
+          '[00:00:00.520] AI Context: After-hours mode active. Parsing patient inquiry',
+          '[00:00:02.100] Knowledge Base RAG: Retrieved tier breakdown for clinic package',
+          '[00:00:04.120] WhatsApp Message delivered with automated morning booking link',
+          '[00:00:04.900] Database synced: Next-day follow up task assigned'
+        ]
+      },
+      'no-show': {
+        node1: 'Payload: "EMR Webhook: Appointment cancelled (Dr. Vance)"',
+        node2: 'Intent: Urgent Rebook • Priority: High',
+        node3: 'Rule: Cancelled Slot -> Scan VIP Waitlist (3 Patients)',
+        node4: 'Waitlist SMS dispatched to 3 warm leads in 2.8s',
+        node5: 'Slot re-filled in 4 min • Zero clinic revenue lost',
+        logs: [
+          '[00:00:00.020] Webhook trigger: Patient cancelled 3:30 PM appointment',
+          '[00:00:00.600] Autonomous agent initiated: Waitlist matching query executed',
+          '[00:00:01.400] Twilio SMS API: Broadcast priority claim to top 3 waitlisted',
+          '[00:00:02.800] Inbound response parsed: Patient #2 accepted slot',
+          '[00:00:03.950] EMR & Calendar updated: Zero downtime revenue preserved'
+        ]
+      }
+    };
+
+    let activeScenario = 'high-ticket';
+
+    function setScenario(key) {
+      activeScenario = key;
+      const data = scenarios[key];
+
+      // Update pills
+      document.querySelectorAll('.scenario-tab').forEach(el => {
+        el.classList.remove('bg-surface-container-high', 'text-on-surface');
+        el.classList.add('bg-surface-container', 'text-on-surface-variant');
+      });
+      const activeBtn = document.getElementById('scenario-btn-' + key);
+      if (activeBtn) {
+        activeBtn.classList.remove('bg-surface-container', 'text-on-surface-variant');
+        activeBtn.classList.add('bg-surface-container-high', 'text-on-surface');
+      }
+
+      // Update Node contents
+      document.getElementById('node-1-payload').textContent = data.node1;
+      document.getElementById('node-2-payload').textContent = data.node2;
+      document.getElementById('node-3-payload').textContent = data.node3;
+      document.getElementById('node-4-payload').textContent = data.node4;
+      document.getElementById('node-5-payload').textContent = data.node5;
+
+      triggerWorkflowSimulation();
+    }
+
+    function triggerWorkflowSimulation() {
+      const pulseBar = document.getElementById('pulse-indicator');
+      const terminal = document.getElementById('terminal-output');
+      const latency = document.getElementById('terminal-latency');
+      const statusBadge = document.getElementById('canvas-status-badge');
+      const data = scenarios[activeScenario];
+
+      // Reset
+      pulseBar.style.width = '0%';
+      pulseBar.classList.remove('transition-all');
+      void pulseBar.offsetWidth; // reflow
+      pulseBar.classList.add('transition-all');
+
+      statusBadge.textContent = '● RUNNING...';
+      statusBadge.className = 'px-2 py-0.5 rounded-full bg-secondary-container/30 text-secondary font-caption text-caption font-semibold';
+
+      const nodes = [
+        document.getElementById('node-1'),
+        document.getElementById('node-2'),
+        document.getElementById('node-3'),
+        document.getElementById('node-4'),
+        document.getElementById('node-5')
+      ];
+
+      // Reset node glows
+      nodes.forEach(n => {
+        if(n) n.style.transform = 'scale(1)';
+      });
+
+      // Animate progress
+      pulseBar.style.width = '100%';
+      terminal.innerHTML = '';
+      
+      let step = 0;
+      const interval = setInterval(() => {
+        if (step < data.logs.length) {
+          const logItem = document.createElement('div');
+          logItem.innerHTML = data.logs[step];
+          terminal.appendChild(logItem);
+          terminal.scrollTop = terminal.scrollHeight;
+
+          // Pulse active node
+          if (nodes[step]) {
+            nodes[step].style.transform = 'scale(1.03)';
+            setTimeout(() => {
+              if (nodes[step]) nodes[step].style.transform = 'scale(1)';
+            }, 400);
+          }
+
+          latency.textContent = `Execution: 0.0${(step + 1) * 8}s`;
+          step++;
+        } else {
+          clearInterval(interval);
+          statusBadge.textContent = '● COMPLETE';
+          statusBadge.className = 'px-2 py-0.5 rounded-full bg-tertiary-container/30 text-tertiary font-caption text-caption font-semibold';
+        }
+      }, 350);
+    }
+
+    // Carousel Navigation
+    function scrollCarousel(dir) {
+      const container = document.getElementById('cases-carousel');
+      if (container) {
+        container.scrollBy({ left: dir * 390, behavior: 'smooth' });
+      }
+    }
+
+    // Interactive Modal Data
+    const modalData = {
+      1: {
+        eyebrow: "Lead Generation Architecture",
+        title: "Instagram & WhatsApp 5-Sec AI Qualifier",
+        problem: "Manual triage of 60+ daily social inquiries caused 4-6 hour response delays. Qualified buyers bought from competitors before receiving a single response.",
+        architecture: "Meta Graph Webhooks -> n8n instance -> Claude 3.5 Intent & Budget scoring -> Auto Cal.com link -> HubSpot CRM sync with instant Telegram Ops ping.",
+        stat1: "< 4.8 Seconds",
+        stat2: "+42% Conversion",
+        flowLatency: "Avg Runtime: 1.42s",
+        flowNodes: [
+          { step: "1. Trigger", name: "Meta IG Webhook", detail: "Captures DM payload", color: "text-secondary" },
+          { step: "2. AI Agent", name: "Claude 3.5 Sonnet", detail: "Scores intent & budget", color: "text-primary" },
+          { step: "3. Booking", name: "Cal.com API", detail: "Generates VIP slot link", color: "text-tertiary" },
+          { step: "4. CRM Sync", name: "HubSpot Deal", detail: "Logs lead + Telegram ping", color: "text-secondary" }
+        ],
+        webhookEndpoint: "POST /webhook/v2/ig-qualifier",
+        webhookPayload: {
+          event: "instagram.dm.received",
+          sender: "@sarah_arch",
+          message: "Looking to automate our 12-person agency ops",
+          ai_evaluation: { intent_score: 96, budget_tier: "$10k-$25k", qualified: true },
+          action: "dispatched_cal_link"
+        },
+        n8nFilename: "aivan_ig_qualifier_v2.json",
+        n8nWorkflow: {
+          name: "AIvan - 5-Sec Social AI Qualifier",
+          nodes: [
+            {
+              id: "wh-1",
+              name: "Meta DM Webhook",
+              type: "n8n-nodes-base.webhook",
+              typeVersion: 2,
+              position: [240, 300],
+              parameters: { httpMethod: "POST", path: "ig-qualifier", responseMode: "onReceived" }
+            },
+            {
+              id: "ai-2",
+              name: "Claude 3.5 Intent Scorer",
+              type: "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+              typeVersion: 1.2,
+              position: [480, 300],
+              parameters: { model: "claude-3-5-sonnet-20240620", temperature: 0.2 }
+            },
+            {
+              id: "http-3",
+              name: "Cal.com Auto-Booker",
+              type: "n8n-nodes-base.httpRequest",
+              typeVersion: 4.2,
+              position: [720, 220],
+              parameters: { method: "POST", url: "https://api.cal.com/v1/bookings/link" }
+            },
+            {
+              id: "crm-4",
+              name: "HubSpot Deal Sync",
+              type: "n8n-nodes-base.hubspot",
+              typeVersion: 2,
+              position: [960, 300],
+              parameters: { resource: "deal", operation: "create", dealStage: "qualifiedtobuy" }
+            }
+          ],
+          connections: {
+            "Meta DM Webhook": { main: [[{ node: "Claude 3.5 Intent Scorer", type: "main", index: 0 }]] },
+            "Claude 3.5 Intent Scorer": { main: [[{ node: "Cal.com Auto-Booker", type: "main", index: 0 }]] },
+            "Cal.com Auto-Booker": { main: [[{ node: "HubSpot Deal Sync", type: "main", index: 0 }]] }
+          }
+        }
+      },
+      2: {
+        eyebrow: "Healthcare & Clinic Pipeline",
+        title: "Autonomous Clinic No-Show Reducer",
+        problem: "26% patient no-show rate caused $28,000/mo in vacant provider hours and manual staff phone tag.",
+        architecture: "EMR Webhook triggers 2-way SMS verification. Unconfirmed slots trigger instant waitlist matching to fill empty spots autonomously.",
+        stat1: "4.1% Missed Rate",
+        stat2: "$24k/mo Recovered",
+        flowLatency: "Avg Runtime: 1.85s",
+        flowNodes: [
+          { step: "1. Trigger", name: "EMR Webhook", detail: "Detects cancellation", color: "text-secondary" },
+          { step: "2. AI Agent", name: "GPT-4o Waitlist", detail: "Ranks top 3 patients", color: "text-primary" },
+          { step: "3. Dispatch", name: "Twilio 2-Way SMS", detail: "Sends priority claim", color: "text-tertiary" },
+          { step: "4. Sync", name: "EMR Calendar", detail: "Locks confirmed slot", color: "text-secondary" }
+        ],
+        webhookEndpoint: "POST /webhook/v2/clinic-waitlist-recovery",
+        webhookPayload: {
+          event: "emr.appointment.cancelled",
+          provider: "Dr. Vance",
+          slot_time: "2025-05-14T15:30:00Z",
+          waitlist_notified: 3,
+          claimed_by: "patient_8492",
+          status: "slot_recovered"
+        },
+        n8nFilename: "aivan_clinic_recovery_v2.json",
+        n8nWorkflow: {
+          name: "AIvan - Autonomous Clinic No-Show Reducer",
+          nodes: [
+            {
+              id: "wh-1",
+              name: "EMR Cancellation Webhook",
+              type: "n8n-nodes-base.webhook",
+              typeVersion: 2,
+              position: [220, 300],
+              parameters: { httpMethod: "POST", path: "clinic-recovery" }
+            },
+            {
+              id: "ai-2",
+              name: "OpenAI Waitlist Matcher",
+              type: "@n8n/n8n-nodes-langchain.openAi",
+              typeVersion: 1.3,
+              position: [460, 300],
+              parameters: { model: "gpt-4o", operation: "complete" }
+            },
+            {
+              id: "http-3",
+              name: "Twilio 2-Way SMS",
+              type: "n8n-nodes-base.twilio",
+              typeVersion: 1,
+              position: [700, 300],
+              parameters: { operation: "send", message: "Priority opening at 3:30 PM today. Reply YES to claim." }
+            },
+            {
+              id: "crm-4",
+              name: "EMR Slot Update",
+              type: "n8n-nodes-base.httpRequest",
+              typeVersion: 4.2,
+              position: [940, 300],
+              parameters: { method: "PATCH", url: "https://api.clinic-emr.io/v1/appointments/confirm" }
+            }
+          ],
+          connections: {
+            "EMR Cancellation Webhook": { main: [[{ node: "OpenAI Waitlist Matcher", type: "main", index: 0 }]] },
+            "OpenAI Waitlist Matcher": { main: [[{ node: "Twilio 2-Way SMS", type: "main", index: 0 }]] },
+            "Twilio 2-Way SMS": { main: [[{ node: "EMR Slot Update", type: "main", index: 0 }]] }
+          }
+        }
+      },
+      3: {
+        eyebrow: "Enterprise Operations",
+        title: "Autonomous Ops & Invoice Auditor",
+        problem: "Finance spent 18 hours every week cross-referencing vendor invoices, spreadsheets, and banking records.",
+        architecture: "Nightly n8n batch fetches invoices -> Vision OCR extracts items -> Compares with PostgreSQL database -> Discrepancies alert Slack.",
+        stat1: "18 hrs / Week",
+        stat2: "Zero Errors",
+        flowLatency: "Avg Runtime: 3.10s",
+        flowNodes: [
+          { step: "1. Trigger", name: "Cron Schedule", detail: "Runs nightly 02:00 UTC", color: "text-secondary" },
+          { step: "2. AI OCR", name: "Claude Vision", detail: "Extracts line items", color: "text-primary" },
+          { step: "3. Audit", name: "PostgreSQL Query", detail: "Cross-checks ERP POs", color: "text-tertiary" },
+          { step: "4. Alert", name: "Slack Finance", detail: "Flags >2% variance", color: "text-error" }
+        ],
+        webhookEndpoint: "POST /webhook/v2/ops-invoice-auditor",
+        webhookPayload: {
+          batch_id: "audit_2025_05_14",
+          invoices_processed: 142,
+          anomalies_detected: 2,
+          total_variance_usd: 1480.50,
+          slack_alert_sent: true
+        },
+        n8nFilename: "aivan_ops_auditor_v2.json",
+        n8nWorkflow: {
+          name: "AIvan - Autonomous Ops & Invoice Auditor",
+          nodes: [
+            {
+              id: "cron-1",
+              name: "Nightly Audit Trigger",
+              type: "n8n-nodes-base.scheduleTrigger",
+              typeVersion: 1.2,
+              position: [220, 300],
+              parameters: { rule: { interval: [{ field: "hours", hoursInterval: 24 }] } }
+            },
+            {
+              id: "ai-2",
+              name: "Claude 3.5 Vision OCR",
+              type: "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+              typeVersion: 1.2,
+              position: [460, 300],
+              parameters: { model: "claude-3-5-sonnet-20240620", temperature: 0 }
+            },
+            {
+              id: "db-3",
+              name: "ERP Postgres Reconciliation",
+              type: "n8n-nodes-base.postgres",
+              typeVersion: 2.4,
+              position: [700, 300],
+              parameters: { operation: "executeQuery", query: "SELECT po_total FROM erp_orders WHERE id = $1" }
+            },
+            {
+              id: "slack-4",
+              name: "Slack Discrepancy Alert",
+              type: "n8n-nodes-base.slack",
+              typeVersion: 2.2,
+              position: [940, 300],
+              parameters: { channel: "#finance-ops-alerts", text: "Invoice variance detected." }
+            }
+          ],
+          connections: {
+            "Nightly Audit Trigger": { main: [[{ node: "Claude 3.5 Vision OCR", type: "main", index: 0 }]] },
+            "Claude 3.5 Vision OCR": { main: [[{ node: "ERP Postgres Reconciliation", type: "main", index: 0 }]] },
+            "ERP Postgres Reconciliation": { main: [[{ node: "Slack Discrepancy Alert", type: "main", index: 0 }]] }
+          }
+        }
+      },
+      4: {
+        eyebrow: "Financial Synchronization",
+        title: "Multi-Channel CRM & Invoice Sync",
+        problem: "Sales closed deals on Stripe and PandaDoc, but invoices took 3 days to manually key into QuickBooks.",
+        architecture: "PandaDoc signature webhook triggers Stripe customer creation, syncs QuickBooks invoice, and notifies team.",
+        stat1: "0 Mins Lag",
+        stat2: "100% Accuracy",
+        flowLatency: "Avg Runtime: 1.15s",
+        flowNodes: [
+          { step: "1. Trigger", name: "PandaDoc Webhook", detail: "Contract signed event", color: "text-secondary" },
+          { step: "2. Billing", name: "Stripe API", detail: "Creates retainer draft", color: "text-primary" },
+          { step: "3. Ledger", name: "QuickBooks Online", detail: "Posts AR invoice", color: "text-tertiary" },
+          { step: "4. CRM", name: "HubSpot Deal", detail: "Marks Closed-Won", color: "text-secondary" }
+        ],
+        webhookEndpoint: "POST /webhook/v2/crm-invoice-sync",
+        webhookPayload: {
+          event: "pandadoc.document.completed",
+          client: "Apex Legal Partners",
+          retainer_usd: 8500,
+          stripe_invoice_id: "in_1Qx92LmK",
+          quickbooks_synced: true
+        },
+        n8nFilename: "aivan_crm_invoice_sync_v2.json",
+        n8nWorkflow: {
+          name: "AIvan - Multi-Channel CRM & Invoice Sync",
+          nodes: [
+            {
+              id: "wh-1",
+              name: "PandaDoc Signed Webhook",
+              type: "n8n-nodes-base.webhook",
+              typeVersion: 2,
+              position: [220, 300],
+              parameters: { httpMethod: "POST", path: "pandadoc-signed" }
+            },
+            {
+              id: "stripe-2",
+              name: "Stripe Invoice Generator",
+              type: "n8n-nodes-base.stripe",
+              typeVersion: 1,
+              position: [460, 300],
+              parameters: { resource: "invoice", operation: "create" }
+            },
+            {
+              id: "qb-3",
+              name: "QuickBooks AR Sync",
+              type: "n8n-nodes-base.quickbooks",
+              typeVersion: 1,
+              position: [700, 300],
+              parameters: { resource: "invoice", operation: "create" }
+            },
+            {
+              id: "crm-4",
+              name: "HubSpot Closed-Won",
+              type: "n8n-nodes-base.hubspot",
+              typeVersion: 2,
+              position: [940, 300],
+              parameters: { resource: "deal", operation: "update", dealStage: "closedwon" }
+            }
+          ],
+          connections: {
+            "PandaDoc Signed Webhook": { main: [[{ node: "Stripe Invoice Generator", type: "main", index: 0 }]] },
+            "Stripe Invoice Generator": { main: [[{ node: "QuickBooks AR Sync", type: "main", index: 0 }]] },
+            "QuickBooks AR Sync": { main: [[{ node: "HubSpot Closed-Won", type: "main", index: 0 }]] }
+          }
+        }
+      }
+    };
+
+    let currentCaseId = 1;
+
+    function syntaxHighlightJson(jsonObj) {
+      const jsonStr = JSON.stringify(jsonObj, null, 2)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+      return jsonStr.replace(/("(\\u[a-zA-Z0-9]{4}|\\[^u]|[^\\"])*"(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d*)?(?:[eE][+\-]?\d+)?)/g, function (match) {
+        let cls = 'text-tertiary'; // number
+        if (/^"/.test(match)) {
+          if (/:$/.test(match)) {
+            cls = 'text-secondary font-semibold'; // key
+          } else {
+            cls = 'text-primary'; // string
+          }
+        } else if (/true|false/.test(match)) {
+          cls = 'text-tertiary font-bold';
+        } else if (/null/.test(match)) {
+          cls = 'text-error';
+        }
+        return '<span class="' + cls + '">' + match + '</span>';
+      });
+    }
+
+    function switchModalTab(tabKey) {
+      document.querySelectorAll('.modal-tab-btn').forEach(btn => {
+        if (btn.dataset.tab === tabKey) {
+          btn.classList.add('bg-surface-container-high', 'text-on-surface', 'font-semibold');
+          btn.classList.remove('text-on-surface-variant');
+        } else {
+          btn.classList.remove('bg-surface-container-high', 'text-on-surface', 'font-semibold');
+          btn.classList.add('text-on-surface-variant');
+        }
+      });
+
+      document.querySelectorAll('.modal-tab-panel').forEach(panel => {
+        panel.classList.add('hidden');
+        panel.classList.remove('flex');
+      });
+
+      const activePanel = document.getElementById('tab-panel-' + tabKey);
+      if (activePanel) {
+        activePanel.classList.remove('hidden');
+        activePanel.classList.add('flex');
+      }
+    }
+
+    function copyN8nJson() {
+      const data = modalData[currentCaseId];
+      if (!data) return;
+      const rawJson = JSON.stringify(data.n8nWorkflow, null, 2);
+      navigator.clipboard.writeText(rawJson).then(() => {
+        const btn = document.getElementById('copy-n8n-btn');
+        const icon = document.getElementById('copy-n8n-icon');
+        const text = document.getElementById('copy-n8n-text');
+        if (btn && icon && text) {
+          icon.textContent = 'check';
+          text.textContent = 'Copied!';
+          btn.classList.remove('bg-secondary/15', 'text-secondary');
+          btn.classList.add('bg-tertiary/20', 'text-tertiary');
+          setTimeout(() => {
+            icon.textContent = 'content_copy';
+            text.textContent = 'Copy n8n JSON';
+            btn.classList.add('bg-secondary/15', 'text-secondary');
+            btn.classList.remove('bg-tertiary/20', 'text-tertiary');
+          }, 2000);
+        }
+      });
+    }
+
+    function openCaseModal(id) {
+      currentCaseId = id;
+      const modal = document.getElementById('case-modal');
+      const data = modalData[id];
+      if (!data || !modal) return;
+
+      document.getElementById('modal-eyebrow').textContent = data.eyebrow;
+      document.getElementById('modal-title').textContent = data.title;
+      document.getElementById('modal-problem').textContent = data.problem;
+      document.getElementById('modal-architecture').textContent = data.architecture;
+      document.getElementById('modal-stat-1').textContent = data.stat1;
+      document.getElementById('modal-stat-2').textContent = data.stat2;
+
+      // Populate Interactive Node Flow tab
+      document.getElementById('modal-flow-latency').textContent = data.flowLatency;
+      const flowContainer = document.getElementById('modal-flow-nodes');
+      if (flowContainer) {
+        flowContainer.innerHTML = data.flowNodes.map(n => `
+          <div class="p-3 rounded-xl bg-surface-container border border-outline-variant/20 flex flex-col gap-1">
+            <span class="font-caption text-caption ${n.color} font-bold uppercase">${n.step}</span>
+            <span class="font-label-sm text-label-sm text-on-surface font-semibold">${n.name}</span>
+            <span class="font-caption text-caption text-on-surface-variant">${n.detail}</span>
+          </div>
+        `).join('');
+      }
+
+      // Populate Live Webhook & JSON tab
+      document.getElementById('modal-webhook-endpoint').textContent = data.webhookEndpoint;
+      document.getElementById('modal-webhook-payload').innerHTML = syntaxHighlightJson(data.webhookPayload);
+
+      // Populate Raw n8n Export tab
+      document.getElementById('modal-n8n-filename').textContent = data.n8nFilename;
+      document.getElementById('modal-n8n-json').innerHTML = syntaxHighlightJson(data.n8nWorkflow);
+
+      switchModalTab('problem');
+      modal.classList.remove('opacity-0', 'pointer-events-none');
+    }
+
+    function closeCaseModal() {
+      const modal = document.getElementById('case-modal');
+      if (modal) {
+        modal.classList.add('opacity-0', 'pointer-events-none');
+      }
+    }
+
+    // Toggle Bottleneck Selector Pills in CTA
+    function togglePill(el) {
+      const isActive = el.classList.contains('bg-secondary-container');
+      if (isActive) {
+        el.classList.remove('bg-secondary-container', 'text-on-secondary-container');
+        el.classList.add('bg-surface-container-high', 'text-on-surface-variant');
+      } else {
+        el.classList.add('bg-secondary-container', 'text-on-secondary-container');
+        el.classList.remove('bg-surface-container-high', 'text-on-surface-variant');
+      }
+    }
+
+    // Handle Audit Form Submit
+    function handleAuditSubmit(e) {
+      e.preventDefault();
+      const feedback = document.getElementById('form-feedback');
+      if (feedback) {
+        feedback.classList.remove('hidden');
+      }
+    }
+
+    // Live event counter ticker simulation
+    setInterval(() => {
+      const counter = document.getElementById('events-counter');
+      if (counter) {
+        let val = parseInt(counter.textContent.replace(',', '')) || 14820;
+        counter.textContent = (val + Math.floor(Math.random() * 3) + 1).toLocaleString();
+      }
+    }, 4000);
+  </script>
+</div></main><footer class="w-full bg-surface-container-lowest relative"><div class="max-w-[1280px] mx-auto px-margin py-space-3xl flex flex-col gap-space-2xl"><div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-space-xl"><div class="flex flex-col gap-space-xs max-w-sm"><div class="flex items-center gap-space-sm"><div class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center"><span class="material-symbols-outlined text-secondary text-[20px]">memory</span></div><span class="font-headline-sm text-headline-sm text-on-surface tracking-tight">AIvan Automations</span></div><p class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs">Next-generation autonomous agent orchestration, Make &amp; n8n architecture, and 24/7 mission-critical workflows for engineering-driven enterprises.</p></div><div class="flex flex-wrap items-center gap-space-xl"><div class="flex flex-col gap-space-xs"><span class="font-caption text-caption text-outline uppercase tracking-wider">Direct Contact</span><div class="flex items-center gap-space-md"><a class="inline-flex items-center gap-1.5 font-label-md text-label-md text-on-surface hover:text-secondary transition-colors" href="mailto:ops@aivan.ai"><span class="material-symbols-outlined text-[16px] text-secondary">mail</span><span>ops@aivan.ai</span></a><a class="inline-flex items-center gap-1.5 font-label-md text-label-md text-on-surface hover:text-secondary transition-colors" href="https://t.me/aivan_automations" rel="noreferrer" target="_blank"><span class="material-symbols-outlined text-[16px] text-secondary">send</span><span>Telegram Ops</span></a></div></div><div class="flex items-center gap-space-xs px-space-md py-1.5 rounded-full bg-surface-container-low"><div class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></div><span class="font-caption text-caption text-tertiary uppercase tracking-widest">SLA: 99.98% High Availability</span></div></div></div><div class="flex flex-col md:flex-row items-center justify-between gap-space-md pt-space-lg text-on-surface-variant"><p class="font-caption text-caption text-outline">© 2025 AIvan Automations Inc. Precision autonomous systems. All rights reserved.</p><div class="flex items-center gap-space-lg font-caption text-caption text-outline"><a class="hover:text-on-surface transition-colors" href="#">Security Protocol</a><a class="hover:text-on-surface transition-colors" href="#">Infrastructure Terms</a><a class="hover:text-on-surface transition-colors" href="#">Privacy Policy</a></div></div></div></footer></body></html>

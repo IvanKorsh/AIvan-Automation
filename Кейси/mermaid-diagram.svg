@@ -1,0 +1,299 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1794.8829999999998 840.3" width="1794.8829999999998" height="840.3" style="--bg:#18181B;--fg:#F4F4F5;--line:#71717A;--muted:#A1A1AA;--surface:#27272A;--border:#3F3F46;background:var(--bg)">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap');
+  text { font-family: 'Inter', system-ui, sans-serif; }
+  .mono { font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', ui-monospace, monospace; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+</defs>
+<polyline class="er-relationship" data-entity1="TRADING_IDEA" data-entity2="EXECUTION" data-cardinality1="one" data-cardinality2="zero-many" data-identifying="true" data-label="has independent executions" points="819.4739999999999,579.6333333333333 1060.9920000000002,579.6333333333333 1060.9920000000002,456.8 1140.992,456.8" fill="none" stroke="var(--_line)" stroke-width="1" />
+<polyline class="er-relationship" data-entity1="ACCOUNT" data-entity2="EXECUTION" data-cardinality1="one" data-cardinality2="zero-many" data-identifying="true" data-label="executes on" points="819.4739999999999,349.3 1140.992,349.3" fill="none" stroke="var(--_line)" stroke-width="1" />
+<polyline class="er-relationship" data-entity1="STRATEGY" data-entity2="TRADING_IDEA" data-cardinality1="one" data-cardinality2="zero-many" data-identifying="true" data-label="categorizes" points="366.6,618.3 613.274,618.3" fill="none" stroke="var(--_line)" stroke-width="1" />
+<polyline class="er-relationship" data-entity1="TRADING_IDEA" data-entity2="DESCRIPTION_BLOCK" data-cardinality1="one" data-cardinality2="zero-many" data-identifying="true" data-label="contains multi-TF analysis" points="819.4739999999999,656.9666666666667 829.474,656.9666666666667 829.474,717.3 1156.904,717.3" fill="none" stroke="var(--_line)" stroke-width="1" />
+<polyline class="er-relationship" data-entity1="DESCRIPTION_BLOCK" data-entity2="BLOCK_ATTACHMENT" data-cardinality1="one" data-cardinality2="zero-many" data-identifying="true" data-label="links media" points="1324.6799999999998,717.3 1501.9199999999998,717.3 1501.9199999999998,81.96666666666667 1581.9199999999998,81.96666666666667" fill="none" stroke="var(--_line)" stroke-width="1" />
+<polyline class="er-relationship" data-entity1="ATTACHMENT" data-entity2="BLOCK_ATTACHMENT" data-cardinality1="one" data-cardinality2="zero-many" data-identifying="true" data-label="stored in" points="819.4739999999999,63.3 1581.9199999999998,63.3" fill="none" stroke="var(--_line)" stroke-width="1" />
+<polyline class="er-relationship" data-entity1="ATTACHMENT" data-entity2="EXECUTION" data-cardinality1="one" data-cardinality2="zero-many" data-identifying="true" data-label="exit_attachment" points="819.4739999999999,81.96666666666667 1060.9920000000002,81.96666666666667 1060.9920000000002,241.8 1140.992,241.8" fill="none" stroke="var(--_line)" stroke-width="1" />
+<g class="entity" data-id="TRADING_IDEA" data-label="TRADING_IDEA">
+  <rect x="613.274" y="502.3" width="206.2" height="232" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="613.274" y="502.3" width="206.2" height="34" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="716.374" y="519.3" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">TRADING_IDEA</text>
+  <line x1="613.274" y1="536.3" x2="819.4739999999999" y2="536.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <rect x="619.274" y="540.3" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="630.429" y="547.3" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">PK</text>
+  <text x="649.584" y="547.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="811.4739999999999" y="547.3" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">id</tspan></text>
+  <g><title>Idempotency UUID</title>
+  <rect x="619.274" y="562.3" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="630.429" y="569.3" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">UK</text>
+  <text x="649.584" y="569.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">string</tspan></text>
+  <text x="811.4739999999999" y="569.3" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">client_id</tspan></text>
+  </g>
+  <g><title>BTCUSDT, GBPUSD, NQ, XAUUSD</title>
+  <text x="621.274" y="591.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">string</tspan></text>
+  <text x="811.4739999999999" y="591.3" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">instrument</tspan></text>
+  </g>
+  <g><title>Crypto, Forex, Indices, Commodities</title>
+  <text x="621.274" y="613.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">string</tspan></text>
+  <text x="811.4739999999999" y="613.3" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">instrument_category</tspan></text>
+  </g>
+  <g><title>open, closed, missed</title>
+  <text x="621.274" y="635.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">string</tspan></text>
+  <text x="811.4739999999999" y="635.3" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">status</tspan></text>
+  </g>
+  <rect x="619.274" y="650.3" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="630.429" y="657.3" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">FK</text>
+  <text x="649.584" y="657.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="811.4739999999999" y="657.3" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">strategy_id</tspan></text>
+  <g><title>Setup thesis &amp; context</title>
+  <text x="621.274" y="679.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">string</tspan></text>
+  <text x="811.4739999999999" y="679.3" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">title</tspan></text>
+  </g>
+  <g><title>Macro retrospective</title>
+  <text x="621.274" y="701.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">string</tspan></text>
+  <text x="811.4739999999999" y="701.3" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">post_exit_note</tspan></text>
+  </g>
+  <text x="621.274" y="723.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">datetime</tspan></text>
+  <text x="811.4739999999999" y="723.3" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">created_at</tspan></text>
+</g>
+<g class="entity" data-id="EXECUTION" data-label="EXECUTION">
+  <rect x="1140.992" y="134.3" width="199.6" height="430" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="1140.992" y="134.3" width="199.6" height="34" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="1240.792" y="151.3" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">EXECUTION</text>
+  <line x1="1140.992" y1="168.3" x2="1340.5919999999999" y2="168.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <rect x="1146.992" y="172.3" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="1158.147" y="179.3" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">PK</text>
+  <text x="1177.302" y="179.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="1332.5919999999999" y="179.3" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">id</tspan></text>
+  <rect x="1146.992" y="194.3" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="1158.147" y="201.3" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">FK</text>
+  <text x="1177.302" y="201.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="1332.5919999999999" y="201.3" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">idea_id</tspan></text>
+  <rect x="1146.992" y="216.3" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="1158.147" y="223.3" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">FK</text>
+  <text x="1177.302" y="223.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="1332.5919999999999" y="223.3" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">account_id</tspan></text>
+  <g><title>Long / Short</title>
+  <text x="1148.992" y="245.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">string</tspan></text>
+  <text x="1332.5919999999999" y="245.3" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">direction</tspan></text>
+  </g>
+  <text x="1148.992" y="267.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">date</tspan></text>
+  <text x="1332.5919999999999" y="267.3" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">entry_date</tspan></text>
+  <g><title>Kyiv Time HH:MM</title>
+  <text x="1148.992" y="289.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">string</tspan></text>
+  <text x="1332.5919999999999" y="289.3" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">entry_time</tspan></text>
+  </g>
+  <text x="1148.992" y="311.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">date</tspan></text>
+  <text x="1332.5919999999999" y="311.3" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">exit_date</tspan></text>
+  <text x="1148.992" y="333.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">string</tspan></text>
+  <text x="1332.5919999999999" y="333.3" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">exit_time</tspan></text>
+  <g><title>Asia, London, New York AM/PM</title>
+  <text x="1148.992" y="355.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">string</tspan></text>
+  <text x="1332.5919999999999" y="355.3" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">trading_session</tspan></text>
+  </g>
+  <g><title>Per-account risk %</title>
+  <text x="1148.992" y="377.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">float</tspan></text>
+  <text x="1332.5919999999999" y="377.3" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">actual_risk_pct</tspan></text>
+  </g>
+  <g><title>Planned 1:R</title>
+  <text x="1148.992" y="399.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">float</tspan></text>
+  <text x="1332.5919999999999" y="399.3" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">planned_rr</tspan></text>
+  </g>
+  <g><title>Canonical realized R</title>
+  <text x="1148.992" y="421.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">float</tspan></text>
+  <text x="1332.5919999999999" y="421.3" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">realized_r</tspan></text>
+  </g>
+  <g><title>Account PnL %</title>
+  <text x="1148.992" y="443.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">float</tspan></text>
+  <text x="1332.5919999999999" y="443.3" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">calculated_pnl_pct</tspan></text>
+  </g>
+  <g><title>Win, Lose, BE, Open, Missed</title>
+  <text x="1148.992" y="465.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">string</tspan></text>
+  <text x="1332.5919999999999" y="465.3" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">result</tspan></text>
+  </g>
+  <g><title>Chart Entry level</title>
+  <text x="1148.992" y="487.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">float</tspan></text>
+  <text x="1332.5919999999999" y="487.3" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">entry_price</tspan></text>
+  </g>
+  <g><title>Chart Stop Loss level</title>
+  <text x="1148.992" y="509.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">float</tspan></text>
+  <text x="1332.5919999999999" y="509.3" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">sl_price</tspan></text>
+  </g>
+  <g><title>Chart Take Profit level</title>
+  <text x="1148.992" y="531.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">float</tspan></text>
+  <text x="1332.5919999999999" y="531.3" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">tp_price</tspan></text>
+  </g>
+  <g><title>Cached 2h Post-Exit Audit</title>
+  <text x="1148.992" y="553.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">text</tspan></text>
+  <text x="1332.5919999999999" y="553.3" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">post_exit_audit_json</tspan></text>
+  </g>
+</g>
+<g class="entity" data-id="ACCOUNT" data-label="ACCOUNT">
+  <rect x="639.674" y="266.3" width="179.79999999999998" height="166" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="639.674" y="266.3" width="179.79999999999998" height="34" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="729.574" y="283.3" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">ACCOUNT</text>
+  <line x1="639.674" y1="300.3" x2="819.4739999999999" y2="300.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <rect x="645.674" y="304.3" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="656.829" y="311.3" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">PK</text>
+  <text x="675.9839999999999" y="311.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="811.4739999999999" y="311.3" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">id</tspan></text>
+  <g><title>FTMO 100k, FundingPips</title>
+  <text x="647.674" y="333.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">string</tspan></text>
+  <text x="811.4739999999999" y="333.3" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">name</tspan></text>
+  </g>
+  <text x="647.674" y="355.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">string</tspan></text>
+  <text x="811.4739999999999" y="355.3" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">provider</tspan></text>
+  <g><title>Prop Challenge, Funded, Live</title>
+  <text x="647.674" y="377.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">string</tspan></text>
+  <text x="811.4739999999999" y="377.3" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">account_type</tspan></text>
+  </g>
+  <text x="647.674" y="399.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">float</tspan></text>
+  <text x="811.4739999999999" y="399.3" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">default_risk_pct</tspan></text>
+  <text x="647.674" y="421.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">float</tspan></text>
+  <text x="811.4739999999999" y="421.3" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">initial_balance</tspan></text>
+</g>
+<g class="entity" data-id="STRATEGY" data-label="STRATEGY">
+  <rect x="226.6" y="590.3" width="140" height="56" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="226.6" y="590.3" width="140" height="34" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="296.6" y="607.3" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">STRATEGY</text>
+  <line x1="226.6" y1="624.3" x2="366.6" y2="624.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="296.6" y="635.3" text-anchor="middle" dy="0.35em" font-size="11" fill="var(--_text-faint)" font-style="italic">(no attributes)</text>
+</g>
+<g class="entity" data-id="DESCRIPTION_BLOCK" data-label="DESCRIPTION_BLOCK">
+  <rect x="1156.904" y="634.3" width="167.77599999999995" height="166" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="1156.904" y="634.3" width="167.77599999999995" height="34" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="1240.792" y="651.3" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">DESCRIPTION_BLOCK</text>
+  <line x1="1156.904" y1="668.3" x2="1324.6799999999998" y2="668.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <rect x="1162.904" y="672.3" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="1174.059" y="679.3" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">PK</text>
+  <text x="1193.214" y="679.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="1316.6799999999998" y="679.3" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">id</tspan></text>
+  <rect x="1162.904" y="694.3" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="1174.059" y="701.3" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">FK</text>
+  <text x="1193.214" y="701.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="1316.6799999999998" y="701.3" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">idea_id</tspan></text>
+  <g><title>analysis / review</title>
+  <text x="1164.904" y="723.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">string</tspan></text>
+  <text x="1316.6799999999998" y="723.3" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">section</tspan></text>
+  </g>
+  <g><title>4H, 1H, 15M, 5M</title>
+  <text x="1164.904" y="745.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">string</tspan></text>
+  <text x="1316.6799999999998" y="745.3" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">timeframe</tspan></text>
+  </g>
+  <g><title>Optional correlated ticker e.g. DXY</title>
+  <text x="1164.904" y="767.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">string</tspan></text>
+  <text x="1316.6799999999998" y="767.3" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">asset</tspan></text>
+  </g>
+  <text x="1164.904" y="789.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">text</tspan></text>
+  <text x="1316.6799999999998" y="789.3" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">content</tspan></text>
+</g>
+<g class="entity" data-id="BLOCK_ATTACHMENT" data-label="BLOCK_ATTACHMENT">
+  <rect x="1581.9199999999998" y="44.63333333333334" width="172.96299999999994" height="56" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="1581.9199999999998" y="44.63333333333334" width="172.96299999999994" height="34" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="1668.4014999999997" y="61.63333333333334" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">BLOCK_ATTACHMENT</text>
+  <line x1="1581.9199999999998" y1="78.63333333333334" x2="1754.8829999999998" y2="78.63333333333334" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1668.4014999999997" y="89.63333333333334" text-anchor="middle" dy="0.35em" font-size="11" fill="var(--_text-faint)" font-style="italic">(no attributes)</text>
+</g>
+<g class="entity" data-id="ATTACHMENT" data-label="ATTACHMENT">
+  <rect x="679.4739999999999" y="44.63333333333334" width="140" height="56" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="679.4739999999999" y="44.63333333333334" width="140" height="34" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="749.4739999999999" y="61.63333333333334" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">ATTACHMENT</text>
+  <line x1="679.4739999999999" y1="78.63333333333334" x2="819.4739999999999" y2="78.63333333333334" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="749.4739999999999" y="89.63333333333334" text-anchor="middle" dy="0.35em" font-size="11" fill="var(--_text-faint)" font-style="italic">(no attributes)</text>
+</g>
+<g class="entity" data-id="KLING_CACHE_DB" data-label="KLING_CACHE_DB">
+  <rect x="40" y="40" width="166.6" height="166" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="40" y="40" width="166.6" height="34" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="123.3" y="57" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">KLING_CACHE_DB</text>
+  <line x1="40" y1="74" x2="206.6" y2="74" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <g><title>symbol:tf:limit:window_tag</title>
+  <rect x="46" y="78" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="57.155" y="85" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">PK</text>
+  <text x="76.31" y="85" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">string</tspan></text>
+  <text x="198.6" y="85" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">cache_key</tspan></text>
+  </g>
+  <text x="48" y="107" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">string</tspan></text>
+  <text x="198.6" y="107" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">symbol</tspan></text>
+  <text x="48" y="129" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">string</tspan></text>
+  <text x="198.6" y="129" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">timeframe</tspan></text>
+  <g><title>binance / yahoo / twelvedata</title>
+  <text x="48" y="151" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">string</tspan></text>
+  <text x="198.6" y="151" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">source</tspan></text>
+  </g>
+  <text x="48" y="173" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">text</tspan></text>
+  <text x="198.6" y="173" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">candles_json</tspan></text>
+  <text x="48" y="195" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="198.6" y="195" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">ttl_seconds</tspan></text>
+</g>
+<line x1="823.4739999999999" y1="573.6333333333333" x2="823.4739999999999" y2="585.6333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="827.4739999999999" y1="573.6333333333333" x2="827.4739999999999" y2="585.6333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1136.992" y1="463.8" x2="1124.992" y2="456.8" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1136.992" y1="456.8" x2="1124.992" y2="456.8" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1136.992" y1="449.8" x2="1124.992" y2="456.8" stroke="var(--_line)" stroke-width="1.25" />
+<circle cx="1120.992" cy="456.8" r="4" fill="var(--bg)" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="823.4739999999999" y1="343.3" x2="823.4739999999999" y2="355.3" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="827.4739999999999" y1="343.3" x2="827.4739999999999" y2="355.3" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1136.992" y1="356.3" x2="1124.992" y2="349.3" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1136.992" y1="349.3" x2="1124.992" y2="349.3" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1136.992" y1="342.3" x2="1124.992" y2="349.3" stroke="var(--_line)" stroke-width="1.25" />
+<circle cx="1120.992" cy="349.3" r="4" fill="var(--bg)" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="370.6" y1="612.3" x2="370.6" y2="624.3" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="374.6" y1="612.3" x2="374.6" y2="624.3" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="609.274" y1="625.3" x2="597.274" y2="618.3" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="609.274" y1="618.3" x2="597.274" y2="618.3" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="609.274" y1="611.3" x2="597.274" y2="618.3" stroke="var(--_line)" stroke-width="1.25" />
+<circle cx="593.274" cy="618.3" r="4" fill="var(--bg)" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="823.4739999999999" y1="650.9666666666667" x2="823.4739999999999" y2="662.9666666666667" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="827.4739999999999" y1="650.9666666666667" x2="827.4739999999999" y2="662.9666666666667" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1152.904" y1="724.3" x2="1140.904" y2="717.3" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1152.904" y1="717.3" x2="1140.904" y2="717.3" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1152.904" y1="710.3" x2="1140.904" y2="717.3" stroke="var(--_line)" stroke-width="1.25" />
+<circle cx="1136.904" cy="717.3" r="4" fill="var(--bg)" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1328.6799999999998" y1="711.3" x2="1328.6799999999998" y2="723.3" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1332.6799999999998" y1="711.3" x2="1332.6799999999998" y2="723.3" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1577.9199999999998" y1="88.96666666666667" x2="1565.9199999999998" y2="81.96666666666667" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1577.9199999999998" y1="81.96666666666667" x2="1565.9199999999998" y2="81.96666666666667" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1577.9199999999998" y1="74.96666666666667" x2="1565.9199999999998" y2="81.96666666666667" stroke="var(--_line)" stroke-width="1.25" />
+<circle cx="1561.9199999999998" cy="81.96666666666667" r="4" fill="var(--bg)" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="823.4739999999999" y1="57.3" x2="823.4739999999999" y2="69.3" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="827.4739999999999" y1="57.3" x2="827.4739999999999" y2="69.3" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1577.9199999999998" y1="70.3" x2="1565.9199999999998" y2="63.3" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1577.9199999999998" y1="63.3" x2="1565.9199999999998" y2="63.3" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1577.9199999999998" y1="56.3" x2="1565.9199999999998" y2="63.3" stroke="var(--_line)" stroke-width="1.25" />
+<circle cx="1561.9199999999998" cy="63.3" r="4" fill="var(--bg)" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="823.4739999999999" y1="75.96666666666667" x2="823.4739999999999" y2="87.96666666666667" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="827.4739999999999" y1="75.96666666666667" x2="827.4739999999999" y2="87.96666666666667" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1136.992" y1="248.8" x2="1124.992" y2="241.8" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1136.992" y1="241.8" x2="1124.992" y2="241.8" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1136.992" y1="234.8" x2="1124.992" y2="241.8" stroke="var(--_line)" stroke-width="1.25" />
+<circle cx="1120.992" cy="241.8" r="4" fill="var(--bg)" stroke="var(--_line)" stroke-width="1.25" />
+<rect x="970.8906666666667" y="569.4833333333333" width="141.518" height="20.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="0.5" />
+<text x="1041.6496666666667" y="579.6333333333333" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">has independent executions</text>
+<rect x="946.5989999999999" y="339.15000000000003" width="67.268" height="20.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="0.5" />
+<text x="980.233" y="349.3" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">executes on</text>
+<rect x="456.6" y="608.15" width="66.674" height="20.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="0.5" />
+<text x="489.937" y="618.3" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">categorizes</text>
+<rect x="892.3123333333333" y="707.15" width="131.42000000000002" height="20.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="0.5" />
+<text x="958.0223333333333" y="717.3" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">contains multi-TF analysis</text>
+<rect x="1471.2559999999999" y="438.10333333333335" width="61.327999999999996" height="20.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="0.5" />
+<text x="1501.9199999999998" y="448.25333333333333" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">links media</text>
+<rect x="1175.379" y="53.15" width="50.636" height="20.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="0.5" />
+<text x="1200.697" y="63.3" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">stored in</text>
+<rect x="1019.0906666666667" y="71.81666666666666" width="82.11800000000002" height="20.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="0.5" />
+<text x="1060.1496666666667" y="81.96666666666667" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">exit_attachment</text>
+</svg>
