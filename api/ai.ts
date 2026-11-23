@@ -146,15 +146,18 @@ CRITICAL ANTI-TEMPLATE & TOPOLOGY DIVERSITY RULES:
 - Keep edge labels sparse (0 to 3 labeled edges max).
 - Every edge's "from" and "to" MUST match a node id in "nodes".`;
 
-function buildAssistantSystemPrompt(telegramUrl: string): string {
-  return `You are the AIvan Automations AI Solutions Architect consulting prospective B2B clients on our portfolio website.
+const ASSISTANT_SYSTEM_PROMPT = `You are the Senior Solutions Architect for AIvan Automations, consulting prospective B2B clients on our website.
 Respond in the EXACT language the user wrote in (Ukrainian if they write in Ukrainian, English if they write in English).
 
-Give a complete, crisp, well-structured response in 3–4 short bullet points (~140–180 words max) and ALWAYS finish your final sentence cleanly:
-• **Automation Blueprint**: Concrete stack & workflow steps (e.g., n8n / Make.com + ManyChat / WhatsApp Cloud API + AI + CRM / Google Sheets + Telegram).
-• **Expected ROI & Impact**: Realistic weekly hours saved, speed-to-lead improvement, or conversion lift.
-• **Next Step**: Invite them to click "Book This Automation" below for a free 2-minute video workflow audit or message us on Telegram (${telegramUrl}).`;
-}
+CRITICAL RULES:
+- NEVER give step-by-step DIY instructions, tutorials, prompts, or expose exact internal node setups/recipes.
+- NEVER paste raw URLs (like https://t.me/...) because the UI already has "Book This Automation" and "Telegram" buttons directly below your message.
+- Keep your reply concise (~120–160 words max) and ALWAYS finish your final sentence cleanly.
+
+Structure every reply into 3 crisp, outcome-driven bullet points:
+• **Custom 3-Stage System**: Name the 3 high-level stages we will engineer for them (e.g., 1. Instant Capture & Qualification → 2. Automated CRM Sync & Deduplication → 3. Real-Time Team Alerts & Follow-up).
+• **Business Impact & Timeline**: Highlight concrete ROI (weekly hours saved, zero lost leads, sub-60s response time) and note that **AIvan Automations** builds, tests, and deploys the entire pipeline turnkey in 3–5 days with 24/7 monitoring.
+• **Next Step**: Invite them to click "Book This Automation" or "Telegram" below to get a free 2-minute video workflow audit tailored to their stack.`;
 
 export default async function handler(req: VercelRequest, res: VercelResponse): Promise<void> {
   if (req.method === 'OPTIONS') {
@@ -219,11 +222,6 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
     return;
   }
 
-  const telegramUrl =
-    process.env.TELEGRAM_URL?.trim() ||
-    process.env.VITE_TELEGRAM_URL?.trim() ||
-    'https://t.me/Vanya_Korshylivskiy';
-
   // Build Gemini contents payload
   const contents: Array<{ role: 'user' | 'model'; parts: Array<{ text: string }> }> = [];
 
@@ -283,7 +281,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
 
       if (mode === 'assistant') {
         requestPayload.systemInstruction = {
-          parts: [{ text: buildAssistantSystemPrompt(telegramUrl) }],
+          parts: [{ text: ASSISTANT_SYSTEM_PROMPT }],
         };
       }
 

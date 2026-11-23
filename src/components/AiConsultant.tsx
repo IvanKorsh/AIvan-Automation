@@ -24,6 +24,20 @@ const QUICK_PROMPTS = [
   'Custom AI support & booking bot',
 ] as const;
 
+function renderFormattedText(text: string) {
+  const parts = text.split(/(\*\*[^*]+\*\*)/g);
+  return parts.map((part, idx) => {
+    if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
+      return (
+        <strong key={idx} className="font-semibold text-white">
+          {part.slice(2, -2)}
+        </strong>
+      );
+    }
+    return <span key={idx}>{part.replace(/\*\*/g, '')}</span>;
+  });
+}
+
 export function AiConsultant({ onBookAutomation }: AiConsultantProps) {
   const [messages, setMessages] = useState<ConsultantMessage[]>([]);
   const [input, setInput] = useState('');
@@ -177,7 +191,9 @@ export function AiConsultant({ onBookAutomation }: AiConsultantProps) {
                             : 'border border-white/[0.08] bg-[#0A0E17]/90 text-[#DFE2EF]'
                         }`}
                       >
-                        <div className="whitespace-pre-line break-words">{msg.text}</div>
+                        <div className="whitespace-pre-line break-words">
+                          {msg.role === 'model' ? renderFormattedText(msg.text) : msg.text}
+                        </div>
 
                         {msg.role === 'model' && (
                           <div className="mt-4 flex flex-wrap items-center justify-between gap-2.5 border-t border-white/[0.07] pt-3">
