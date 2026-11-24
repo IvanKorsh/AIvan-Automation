@@ -82,7 +82,7 @@ export function AuditForm({ prefilledNotes }: AuditFormProps) {
       bottleneck,
       notes: notes.trim(),
       submittedAt: new Date().toISOString(),
-      source: 'AIvan Automations Portfolio',
+      source: 'NoSleep Ops Portfolio',
     };
 
     try {
@@ -176,13 +176,13 @@ export function AuditForm({ prefilledNotes }: AuditFormProps) {
 
             {/* Leadership Credibility Card */}
             <div className="mt-8 flex items-center gap-3.5 rounded-2xl border border-white/[0.08] bg-[#141824]/90 p-4">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#C0C1FF]/30 bg-[#8083FF]/15 font-display text-sm font-bold text-[#C0C1FF]">
-                AI
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#C0C1FF]/30 bg-[#8083FF]/15 font-display text-sm font-extrabold text-white">
+                NS
               </div>
               <div>
-                <p className="text-sm font-semibold text-white">Led by AIvan Technical Leadership</p>
+                <p className="text-sm font-semibold text-white">Led by NoSleep Ops Engineering</p>
                 <p className="text-xs text-[#908FA0]">
-                  Personally reviewed by senior workflow engineers
+                  Personally reviewed by senior B2B automation architects
                 </p>
               </div>
             </div>
@@ -197,7 +197,7 @@ export function AuditForm({ prefilledNotes }: AuditFormProps) {
                     Request Your 2-Min Teardown
                   </h3>
                   <p className="mt-1 text-xs text-[#908FA0] sm:text-sm">
-                    Delivered directly to your Telegram or inbox.
+                    Delivered directly to your inbox, Slack, or Telegram.
                   </p>
                 </div>
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-[#4EDEA3]/30 bg-[#00885D]/20 px-3 py-1 font-mono text-[11px] font-semibold text-[#4EDEA3]">
@@ -254,7 +254,7 @@ export function AuditForm({ prefilledNotes }: AuditFormProps) {
                         htmlFor="audit-contact"
                         className="mb-1.5 block text-xs font-semibold text-[#DFE2EF]"
                       >
-                        Name / Telegram Handle *
+                        Name / Work Email or Handle *
                       </label>
                       <input
                         id="audit-contact"
@@ -263,7 +263,7 @@ export function AuditForm({ prefilledNotes }: AuditFormProps) {
                         maxLength={120}
                         value={contact}
                         onChange={(e) => setContact(e.target.value)}
-                        placeholder="e.g. Alex (@alex_ops)"
+                        placeholder="e.g. Alex Rivera · alex@company.com"
                         className="w-full rounded-xl border border-white/12 bg-[#0A0E17] px-4 py-3 text-sm text-white placeholder-[#64748B] transition-all focus:border-[#4CD7F6] focus:outline-none focus:ring-2 focus:ring-[#4CD7F6]/25"
                       />
                     </div>

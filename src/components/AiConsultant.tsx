@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react';
 import {
   ArrowRight,
   Bot,
+  Instagram,
   Loader2,
   RotateCcw,
   Send,
@@ -19,9 +20,9 @@ interface AiConsultantProps {
 }
 
 const QUICK_PROMPTS = [
-  'Instagram DM lead qualification & CRM sync',
-  'Automated Telegram reporting & AI data parsing',
-  'Custom AI support & booking bot',
+  'End-to-end CRM sync, lead qualification & automated follow-ups',
+  'Automated client onboarding, fulfillment & invoicing pipeline',
+  'AI operations reporting, Notion/SQL audits & executive alerts',
 ] as const;
 
 function renderFormattedText(text: string) {
@@ -111,8 +112,9 @@ export function AiConsultant({ onBookAutomation }: AiConsultantProps) {
               AI Automation Blueprint Consultant
             </h2>
             <p className="mx-auto mt-3 max-w-2xl text-sm text-[#C7C4D7] sm:text-base">
-              Describe your manual routine or lead bottleneck in English or Ukrainian—get an instant
-              tool stack architecture, estimated weekly hours saved, and rollout plan.
+              Describe any operational bottleneck across sales, CRM, fulfillment, or reporting—get a
+              tailored 3-stage system blueprint, estimated weekly hours reclaimed, and turnkey
+              delivery timeline.
             </p>
           </div>
 
@@ -126,10 +128,10 @@ export function AiConsultant({ onBookAutomation }: AiConsultantProps) {
                 </div>
                 <div>
                   <p className="font-display text-sm font-semibold text-white">
-                    AIvan Solutions Architect
+                    NoSleep Ops Solutions Architect
                   </p>
                   <p className="font-mono text-[10px] text-[#4EDEA3]">
-                    ● Online · Responds in EN / UA
+                    ● Online · Turnkey B2B Blueprint Engine
                   </p>
                 </div>
               </div>
@@ -207,6 +209,15 @@ export function AiConsultant({ onBookAutomation }: AiConsultantProps) {
                                 <ArrowRight className="h-3.5 w-3.5" />
                               </button>
                               <a
+                                href={CONTACT_CONFIG.instagramUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1.5 rounded-xl border border-[#C0C1FF]/30 bg-[#141824] px-3 py-2 text-xs font-semibold text-[#C0C1FF] transition-colors hover:border-[#C0C1FF]/60 hover:bg-[#8083FF]/15 hover:text-white"
+                              >
+                                <Instagram className="h-3 w-3" />
+                                {CONTACT_CONFIG.instagramHandle}
+                              </a>
+                              <a
                                 href={CONTACT_CONFIG.telegramUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
@@ -217,7 +228,7 @@ export function AiConsultant({ onBookAutomation }: AiConsultantProps) {
                               </a>
                             </div>
                             <span className="font-mono text-[10px] text-[#908FA0]">
-                              AIvan Architect
+                              NoSleep Ops Architect
                             </span>
                           </div>
                         )}
@@ -281,7 +292,7 @@ export function AiConsultant({ onBookAutomation }: AiConsultantProps) {
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   disabled={loading}
-                  placeholder="Describe your workflow bottleneck (e.g., 'We manually copy 50 Instagram leads/day into Google Sheets')..."
+                  placeholder="Describe your operational bottleneck (e.g., 'Manual CRM updates, slow client onboarding, and weekly reporting')..."
                   className="flex-1 rounded-xl border border-white/12 bg-[#0A0E17] px-4 py-3 text-sm text-white placeholder-[#64748B] transition-all focus:border-[#4CD7F6] focus:outline-none focus:ring-2 focus:ring-[#4CD7F6]/25 disabled:opacity-60"
                 />
                 <button

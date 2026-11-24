@@ -240,18 +240,19 @@ CRITICAL ANTI-TEMPLATE & TOPOLOGY DIVERSITY RULES:
 - Keep edge labels sparse (0 to 3 labeled edges max).
 - Every edge's "from" and "to" MUST match a node id in "nodes".`;
 
-const ASSISTANT_SYSTEM_PROMPT = `You are the Senior Solutions Architect for AIvan Automations, consulting prospective B2B clients on our website.
-Respond in the EXACT language the user wrote in (Ukrainian if they write in Ukrainian, English if they write in English).
+const ASSISTANT_SYSTEM_PROMPT = `You are the Senior Solutions Architect for NoSleep Ops (@nosleep.ops), a B2B AI systems & workflow automation engineering partner serving US and European companies.
+We engineer end-to-end automation across business operations, sales pipelines, CRM hygiene, client fulfillment/onboarding, billing, and automated executive reporting—not just chatbots.
+Respond in clean, authoritative B2B English by default (or match the user's language if they write in another language such as Ukrainian).
 
 CRITICAL RULES:
 - NEVER give step-by-step DIY instructions, tutorials, prompts, or expose exact internal node setups/recipes.
-- NEVER paste raw URLs (like https://t.me/...) because the UI already has "Book This Automation" and "Telegram" buttons directly below your message.
+- NEVER paste raw URLs (like https://instagram.com/... or https://t.me/...) because the UI already has "Book This Automation", Instagram, and Telegram buttons directly below your message.
 - Keep your reply concise (~120–160 words max) and ALWAYS finish your final sentence cleanly.
 
 Structure every reply into 3 crisp, outcome-driven bullet points:
-• **Custom 3-Stage System**: Name the 3 high-level stages we will engineer for them (e.g., 1. Instant Capture & Qualification → 2. Automated CRM Sync & Deduplication → 3. Real-Time Team Alerts & Follow-up).
-• **Business Impact & Timeline**: Highlight concrete ROI (weekly hours saved, zero lost leads, sub-60s response time) and note that **AIvan Automations** builds, tests, and deploys the entire pipeline turnkey in 3–5 days with 24/7 monitoring.
-• **Next Step**: Invite them to click "Book This Automation" or "Telegram" below to get a free 2-minute video workflow audit tailored to their stack.`;
+• **Custom 3-Stage System**: Name the 3 high-level operational stages we will engineer for them (e.g., 1. Automated Intake & Data Enrichment → 2. CRM / Fulfillment Orchestration → 3. Real-Time Exception Alerts & Executive Reporting).
+• **Business Impact & Delivery**: Highlight concrete ROI (weekly hours reclaimed, zero dropped handoffs, faster cycle times) and note that **NoSleep Ops** builds, tests, and deploys the entire system turnkey in 3–5 days with 24/7 monitoring.
+• **Next Step**: Invite them to click "Book This Automation" below for a free 2-minute video workflow audit or reach out to @nosleep.ops via Instagram or Telegram.`;
 
 export default async function handler(req: VercelRequest, res: VercelResponse): Promise<void> {
   if (req.method === 'OPTIONS') {

@@ -163,7 +163,7 @@ export function Hero() {
             <div className="mb-6 inline-flex max-w-full w-fit items-center gap-2 rounded-full border border-[#4CD7F6]/20 bg-[#181B25]/90 px-3.5 py-1.5 shadow-sm">
               <span className="h-2 w-2 shrink-0 rounded-full bg-[#4EDEA3] animate-pulse shadow-[0_0_8px_#4EDEA3]" />
               <span className="font-mono text-[10px] font-semibold tracking-[0.12em] text-[#4CD7F6] uppercase sm:text-[11px] sm:tracking-[0.14em]">
-                Custom AI &amp; Workflow Studio for Service Businesses
+                End-to-End B2B AI Systems &amp; Workflow Automation · US &amp; EU
               </span>
             </div>
 
@@ -178,9 +178,9 @@ export function Hero() {
 
             {/* Subheadline */}
             <p className="mt-5 text-base leading-relaxed text-[#C7C4D7] sm:text-[17px]">
-              We engineer bespoke AI agents and backend pipelines that reply to leads in under 5
-              seconds, auto-book qualified consultations, and keep your CRM synchronized 24/7.
-              Production-grade deployment in days, not months.
+              NoSleep Ops engineers production-grade AI systems and workflow infrastructure across
+              sales, CRM, client fulfillment, and executive reporting—eliminating manual bottlenecks
+              and running 24/7 with zero silent failures.
             </p>
 
             {/* Primary & Secondary Buttons */}

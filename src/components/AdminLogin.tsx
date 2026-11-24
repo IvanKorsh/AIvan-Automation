@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, Loader2, Lock, ShieldAlert, Zap } from 'lucide-react';
+import { ArrowLeft, Loader2, Lock, ShieldAlert } from 'lucide-react';
 import { isSupabaseConfigured } from '../lib/supabase';
 import { signInAdmin, type AdminUser } from '../services/auth';
 
@@ -9,7 +9,7 @@ interface AdminLoginProps {
 }
 
 export function AdminLogin({ onSuccess }: AdminLoginProps) {
-  const [email, setEmail] = useState(isSupabaseConfigured ? '' : 'admin@aivan.ai');
+  const [email, setEmail] = useState(isSupabaseConfigured ? '' : 'admin@nosleepops.com');
   const [password, setPassword] = useState(isSupabaseConfigured ? '' : 'demo1234');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -36,17 +36,17 @@ export function AdminLogin({ onSuccess }: AdminLoginProps) {
           className="mb-6 inline-flex items-center gap-2 text-xs font-medium text-zinc-400 transition-colors hover:text-white"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
-          Back to AIvan Automations
+          Back to NoSleep Ops
         </Link>
 
         <div className="rounded-2xl border border-white/10 bg-obsidian-900 p-7 shadow-2xl sm:p-8">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-indigo-400/30 bg-indigo-500/15 text-indigo-400">
-              <Zap className="h-5 w-5" />
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#4CD7F6]/30 bg-[#1C1F29] font-display text-sm font-extrabold text-white">
+              NS
             </div>
             <div>
               <h1 className="text-lg font-bold text-white">Admin Panel</h1>
-              <p className="text-xs text-zinc-400">AIvan Automations Case Study Manager</p>
+              <p className="text-xs text-zinc-400">NoSleep Ops Case Study Manager</p>
             </div>
           </div>
 
@@ -78,7 +78,7 @@ export function AdminLogin({ onSuccess }: AdminLoginProps) {
                 autoComplete="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="you@aivanautomations.com"
+                placeholder="you@nosleepops.com"
                 className="w-full rounded-xl border border-white/10 bg-obsidian-950 px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:border-indigo-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/25"
               />
             </div>

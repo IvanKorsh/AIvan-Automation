@@ -17,7 +17,6 @@ import {
   Trash2,
   Upload,
   X,
-  Zap,
 } from 'lucide-react';
 import { isSupabaseConfigured } from '../lib/supabase';
 import { signOutAdmin, type AdminUser } from '../services/auth';
@@ -432,11 +431,11 @@ export function AdminDashboard({ user, onSignOut }: AdminDashboardProps) {
       <header className="sticky top-0 z-30 border-b border-white/[0.07] bg-[#09090B]/90 backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-3">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-indigo-400/30 bg-indigo-500/15 text-indigo-400">
-              <Zap className="h-4 w-4" />
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#4CD7F6]/30 bg-[#1C1F29] font-display text-xs font-extrabold text-white">
+              NS
             </div>
             <div>
-              <span className="text-sm font-semibold text-white">AIvan Admin</span>
+              <span className="text-sm font-semibold text-white">NoSleep Ops Admin</span>
               <span className="ml-2.5 hidden rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 font-mono text-[10px] text-zinc-400 sm:inline-block">
                 {isSupabaseConfigured ? 'Supabase Live' : 'Local Demo Mode'}
               </span>

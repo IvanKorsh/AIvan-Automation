@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Cpu, Lock, Menu, X } from 'lucide-react';
+import { ArrowRight, Lock, Menu, X } from 'lucide-react';
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -20,15 +20,16 @@ export function Navbar() {
           href="#"
           className="group flex items-center gap-2.5 text-[#DFE2EF] transition-opacity hover:opacity-95"
         >
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#4CD7F6]/25 bg-[#1C1F29] text-[#4CD7F6] shadow-[0_0_18px_rgba(76,215,246,0.18)] transition-all group-hover:border-[#4CD7F6]/45 group-hover:shadow-[0_0_24px_rgba(76,215,246,0.3)]">
-            <Cpu className="h-[18px] w-[18px]" />
+          <div className="relative flex h-9 w-9 items-center justify-center rounded-xl border border-[#4CD7F6]/30 bg-[#1C1F29] font-display text-xs font-extrabold tracking-tight text-white shadow-[0_0_18px_rgba(76,215,246,0.18)] transition-all group-hover:border-[#4CD7F6]/55 group-hover:shadow-[0_0_24px_rgba(76,215,246,0.3)]">
+            <span>NS</span>
+            <span className="absolute -top-0.5 -right-0.5 h-2 w-2 rounded-full bg-[#4EDEA3] shadow-[0_0_6px_#4EDEA3]" />
           </div>
           <div className="flex flex-col leading-none">
             <span className="font-display text-base font-bold tracking-tight text-white">
-              AIvan
+              NoSleep
             </span>
-            <span className="mt-0.5 font-mono text-[9px] font-semibold tracking-[0.2em] text-[#4CD7F6] uppercase">
-              Automations
+            <span className="mt-0.5 font-mono text-[9px] font-semibold tracking-[0.22em] text-[#4CD7F6] uppercase">
+              Ops · 24/7
             </span>
           </div>
         </a>

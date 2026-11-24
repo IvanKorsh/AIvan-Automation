@@ -20,7 +20,7 @@ function initSupabase(): SupabaseClient | null {
 
   if (!isValidHttpUrl(supabaseUrl)) {
     console.warn(
-      '[AIvan Automations] Ignoring invalid VITE_SUPABASE_URL (must start with http:// or https://). Falling back to Local Demo Mode.',
+      '[NoSleep Ops] Ignoring invalid VITE_SUPABASE_URL (must start with http:// or https://). Falling back to Local Demo Mode.',
     );
     return null;
   }
@@ -34,7 +34,7 @@ function initSupabase(): SupabaseClient | null {
     });
   } catch (err) {
     console.warn(
-      '[AIvan Automations] Failed to initialize Supabase client. Falling back to Local Demo Mode.',
+      '[NoSleep Ops] Failed to initialize Supabase client. Falling back to Local Demo Mode.',
       err,
     );
     return null;
