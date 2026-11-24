@@ -49,10 +49,14 @@ export type CaseStudyInput = Omit<
 };
 
 export interface AuditFormPayload {
+  name: string;
+  email: string;
   contact: string;
+  company: string;
   businessUrl: string;
   bottleneck: string;
   notes: string;
+  sourcePage: string;
   submittedAt: string;
   source: string;
 }

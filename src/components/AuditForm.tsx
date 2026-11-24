@@ -17,7 +17,8 @@ const COOLDOWN_KEY = 'aivan_audit_last_submit_ts';
 const COOLDOWN_MS = 30_000;
 
 export function AuditForm({ prefilledNotes }: AuditFormProps) {
-  const [contact, setContact] = useState('');
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
   const [businessUrl, setBusinessUrl] = useState('');
   const [bottleneck, setBottleneck] = useState<string>(BOTTLENECKS[0]);
   const [notes, setNotes] = useState('');
@@ -35,8 +36,6 @@ export function AuditForm({ prefilledNotes }: AuditFormProps) {
       }
     }
   }, [prefilledNotes, status]);
-
-  const webhookUrl = import.meta.env.VITE_AUDIT_WEBHOOK_URL?.trim() ?? '';
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -67,8 +66,8 @@ export function AuditForm({ prefilledNotes }: AuditFormProps) {
       // Ignore storage restrictions
     }
 
-    if (!contact.trim() || !businessUrl.trim()) {
-      setErrorMessage('Please fill in your contact handle and business URL.');
+    if (!name.trim() || !email.trim() || !businessUrl.trim()) {
+      setErrorMessage('Please fill in your name, work email, and company or website URL.');
       setStatus('error');
       return;
     }
@@ -77,25 +76,20 @@ export function AuditForm({ prefilledNotes }: AuditFormProps) {
     setErrorMessage('');
 
     const payload: AuditFormPayload = {
-      contact: contact.trim(),
+      name: name.trim(),
+      email: email.trim(),
+      contact: `${name.trim()} (${email.trim()})`,
+      company: businessUrl.trim(),
       businessUrl: businessUrl.trim(),
       bottleneck,
       notes: notes.trim(),
+      sourcePage: typeof window !== 'undefined' ? window.location.pathname : '/',
       submittedAt: new Date().toISOString(),
       source: 'NoSleep Ops Portfolio',
     };
 
     try {
-      if (!webhookUrl) {
-        // Graceful local demo simulation when VITE_AUDIT_WEBHOOK_URL is not configured yet
-        await new Promise((resolve) => setTimeout(resolve, 650));
-        console.info('[Demo Mode] Audit form payload:', payload);
-        setUsedDemoMode(true);
-        setStatus('success');
-        return;
-      }
-
-      const response = await fetch(webhookUrl, {
+      const response = await fetch('/api/lead', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -103,8 +97,22 @@ export function AuditForm({ prefilledNotes }: AuditFormProps) {
         body: JSON.stringify(payload),
       });
 
-      if (!response.ok) {
-        throw new Error(`Webhook returned HTTP ${response.status}`);
+      let data: { ok?: boolean; mode?: 'live' | 'demo'; error?: string } = {};
+      try {
+        data = (await response.json()) as typeof data;
+      } catch {
+        // Plain `vite dev` without Vercel runtime returns HTML 404 for /api/lead
+        if (import.meta.env.DEV) {
+          console.info('[Local Dev Fallback] Lead payload:', payload);
+          setUsedDemoMode(true);
+          setStatus('success');
+          return;
+        }
+        throw new Error(`Submission failed (HTTP ${response.status}).`);
+      }
+
+      if (!response.ok || !data.ok) {
+        throw new Error(data.error || `Submission failed (HTTP ${response.status}).`);
       }
 
       try {
@@ -112,7 +120,7 @@ export function AuditForm({ prefilledNotes }: AuditFormProps) {
       } catch {
         // Ignore storage restrictions
       }
-      setUsedDemoMode(false);
+      setUsedDemoMode(data.mode === 'demo');
       setStatus('success');
     } catch (err) {
       setErrorMessage(
@@ -125,7 +133,8 @@ export function AuditForm({ prefilledNotes }: AuditFormProps) {
   };
 
   const resetForm = () => {
-    setContact('');
+    setName('');
+    setEmail('');
     setBusinessUrl('');
     setBottleneck(BOTTLENECKS[0]);
     setNotes('');
@@ -218,11 +227,12 @@ export function AuditForm({ prefilledNotes }: AuditFormProps) {
                     We&apos;re reviewing <span className="font-semibold text-white">{businessUrl}</span>{' '}
                     for <span className="font-semibold text-[#4EDEA3]">{bottleneck}</span> and will
                     send your 2-minute video breakdown to{' '}
-                    <span className="font-semibold text-white">{contact}</span> within 48 hours.
+                    <span className="font-semibold text-white">{email}</span> within 48 hours.
                   </p>
                   {usedDemoMode && (
                     <p className="mt-3 font-mono text-[11px] text-[#908FA0]">
-                      Demo mode active: set VITE_AUDIT_WEBHOOK_URL in .env to forward to Make/n8n.
+                      Demo mode active: set LEAD_WEBHOOK_URL in Vercel env to forward leads to
+                      Make/n8n/Apps Script.
                     </p>
                   )}
                   <button
@@ -251,41 +261,60 @@ export function AuditForm({ prefilledNotes }: AuditFormProps) {
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <div>
                       <label
-                        htmlFor="audit-contact"
+                        htmlFor="audit-name"
                         className="mb-1.5 block text-xs font-semibold text-[#DFE2EF]"
                       >
-                        Name / Work Email or Handle *
+                        Your Name *
                       </label>
                       <input
-                        id="audit-contact"
+                        id="audit-name"
                         type="text"
                         required
                         maxLength={120}
-                        value={contact}
-                        onChange={(e) => setContact(e.target.value)}
-                        placeholder="e.g. Alex Rivera · alex@company.com"
+                        value={name}
+                        onChange={(e) => setName(e.target.value)}
+                        placeholder="e.g. Alex Rivera"
                         className="w-full rounded-xl border border-white/12 bg-[#0A0E17] px-4 py-3 text-sm text-white placeholder-[#64748B] transition-all focus:border-[#4CD7F6] focus:outline-none focus:ring-2 focus:ring-[#4CD7F6]/25"
                       />
                     </div>
 
                     <div>
                       <label
-                        htmlFor="audit-url"
+                        htmlFor="audit-email"
                         className="mb-1.5 block text-xs font-semibold text-[#DFE2EF]"
                       >
-                        Business Website or Instagram URL *
+                        Work Email *
                       </label>
                       <input
-                        id="audit-url"
-                        type="text"
+                        id="audit-email"
+                        type="email"
                         required
-                        maxLength={200}
-                        value={businessUrl}
-                        onChange={(e) => setBusinessUrl(e.target.value)}
-                        placeholder="https://agency.com or @yourbrand"
+                        maxLength={160}
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        placeholder="alex@company.com"
                         className="w-full rounded-xl border border-white/12 bg-[#0A0E17] px-4 py-3 text-sm text-white placeholder-[#64748B] transition-all focus:border-[#4CD7F6] focus:outline-none focus:ring-2 focus:ring-[#4CD7F6]/25"
                       />
                     </div>
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="audit-url"
+                      className="mb-1.5 block text-xs font-semibold text-[#DFE2EF]"
+                    >
+                      Company / Website or Instagram URL *
+                    </label>
+                    <input
+                      id="audit-url"
+                      type="text"
+                      required
+                      maxLength={240}
+                      value={businessUrl}
+                      onChange={(e) => setBusinessUrl(e.target.value)}
+                      placeholder="https://company.com or @yourbrand"
+                      className="w-full rounded-xl border border-white/12 bg-[#0A0E17] px-4 py-3 text-sm text-white placeholder-[#64748B] transition-all focus:border-[#4CD7F6] focus:outline-none focus:ring-2 focus:ring-[#4CD7F6]/25"
+                    />
                   </div>
 
                   {/* Selectable Bottleneck Pills */}

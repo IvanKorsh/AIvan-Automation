@@ -143,3 +143,32 @@ create policy "Authenticated admins can delete case images"
   for delete
   to authenticated
   using (bucket_id = 'case-images' and public.is_admin());
+
+-- 5. Optional Leads Table (used automatically by /api/lead.ts if created)
+create table if not exists public.leads (
+  id uuid primary key default gen_random_uuid(),
+  name text not null,
+  email text not null default '',
+  company_url text not null,
+  bottleneck text not null default '',
+  notes text not null default '',
+  source_page text not null default '/',
+  source text not null default 'NoSleep Ops Portfolio',
+  submitted_at timestamptz not null default now()
+);
+
+alter table public.leads enable row level security;
+
+drop policy if exists "Public can submit leads" on public.leads;
+create policy "Public can submit leads"
+  on public.leads
+  for insert
+  to anon, authenticated
+  with check (true);
+
+drop policy if exists "Only admins can read leads" on public.leads;
+create policy "Only admins can read leads"
+  on public.leads
+  for select
+  to authenticated
+  using (public.is_admin());
